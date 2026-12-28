@@ -9,3 +9,7 @@
 
 /logs
 *.md
+
+# Installer staging of the online blob store (copied from the installed server)
+/installer/build/blobs/
+/installer/build/blobdiff.json

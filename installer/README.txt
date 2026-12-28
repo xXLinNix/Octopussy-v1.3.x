@@ -5,9 +5,19 @@ What this installs
   Octopussy.exe       local backend for 007 First Light (listens on 127.0.0.1:80)
   007Launcher.exe     starts the game pointed at the local server
   gamepath.txt        path to 007FirstLight.exe used by the launcher
+  blobs\              the game's online blob store (escalation and store art,
+  blobdiff.json       UI images, menu page data) that the game downloads from
+                      the server; without it menus show blank art and empty
+                      settings/journal pages. 320 MB, installed by default.
   hosts entries       OPTIONAL (unchecked by default): kconf.ioi-cloud.com,
                       knt.online, pc-prod.knt.online, kauth-dev.ioi-cloud.com
                       -> 127.0.0.1, inside a marked # BEGIN/END Octopussy block.
+
+  Supported game installs
+    Steam, Epic and repack installs are all detected automatically (Steam
+    library folders and Epic manifests are searched); if detection fails,
+    pick 007FirstLight.exe on the "Game installation" page. The game files
+    themselves are not modified except by the optional exe patch.
 
   Why the hosts entries are optional
     The launcher already rewrites the game's config hostname in memory or on

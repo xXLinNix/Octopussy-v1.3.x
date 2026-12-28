@@ -3,7 +3,7 @@
 ; finished-campaign seeding, game exe patching and hosts-file entries.
 
 #define MyAppName "Octopussy Server"
-#define MyAppVersion "1.0"
+#define MyAppVersion "1.4.0"
 #define MyAppPublisher "Octopussy"
 #define MyServer "Octopussy.exe"
 #define MyLauncher "007Launcher.exe"
@@ -33,12 +33,15 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "autostart"; Description: "Start the Octopussy server when Windows starts"; GroupDescription: "Server integration:"
 Name: "seed"; Description: "Seed new profiles with a finished-campaign state"; GroupDescription: "Server integration:"
+Name: "blobs"; Description: "Install the online blob store (card art, UI images, menu data; 320 MB)"; GroupDescription: "Server integration:"
 Name: "patchgame"; Description: "Patch the game exe now (keeps 007FirstLight.exe.bak as backup)"; GroupDescription: "Game:"
 
 [Files]
 Source: "build\{#MyServer}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "build\{#MyLauncher}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "build\blobs\*"; DestDir: "{app}\blobs"; Flags: ignoreversion recursesubdirs createallsubdirs; Tasks: blobs
+Source: "build\blobdiff.json"; DestDir: "{app}"; Flags: ignoreversion; Tasks: blobs
 
 [Icons]
 Name: "{group}\Octopussy Server"; Filename: "{app}\{#MyServer}"; WorkingDir: "{app}"
@@ -84,27 +87,146 @@ begin
   Result := FileExists(GetGamePath(''));
 end;
 
-function DetectGame: string;
+function JsonValue(const S, Key: string): string;
 var
-  Candidate: string;
+  P, Q: Integer;
+  Rest: string;
 begin
   Result := '';
-  Candidate := 'C:\Games\007 First Light\Retail\007FirstLight.exe';
-  if FileExists(Candidate) then
+  P := Pos('"' + Key + '"', S);
+  if P = 0 then Exit;
+  Rest := Copy(S, P + Length(Key) + 2, Length(S));
+  Q := Pos('"', Rest);
+  if Q = 0 then Exit;
+  Rest := Copy(Rest, Q + 1, Length(Rest));
+  Q := Pos('"', Rest);
+  if Q = 0 then Exit;
+  Result := Copy(Rest, 1, Q - 1);
+end;
+
+// Looks through Steam's libraryfolders.vdf for a library containing the game.
+function DetectSteamLibraries(const SteamPath: string): string;
+var
+  VdfRaw: AnsiString;
+  Vdf, Rest, Lib, Exe: string;
+  P: Integer;
+begin
+  Result := '';
+  if not LoadStringFromFile(AddBackslash(SteamPath) + 'steamapps\libraryfolders.vdf', VdfRaw) then Exit;
+  Vdf := VdfRaw;
+  Rest := Vdf;
+  while True do
   begin
-    Result := Candidate;
-    Exit;
+    P := Pos('"path"', Rest);
+    if P = 0 then Exit;
+    Rest := Copy(Rest, P + 6, Length(Rest));
+    P := Pos('"', Rest);
+    if P = 0 then Exit;
+    Rest := Copy(Rest, P + 1, Length(Rest));
+    P := Pos('"', Rest);
+    if P = 0 then Exit;
+    Lib := Copy(Rest, 1, P - 1);
+    Rest := Copy(Rest, P + 1, Length(Rest));
+    StringChangeEx(Lib, '\\', '\', True);
+    Exe := AddBackslash(Lib) + 'steamapps\common\007 First Light\Retail\007FirstLight.exe';
+    if FileExists(Exe) then
+    begin
+      Result := Exe;
+      Exit;
+    end;
   end;
-  if RegQueryStringValue(HKCU, 'Software\Valve\Steam', 'SteamPath', Candidate) then
+end;
+
+// Looks through Epic Games Launcher manifests for the installed game.
+function DetectEpicGame: string;
+var
+  Dir, Content, Location, Exe: string;
+  ContentRaw: AnsiString;
+  FindRec: TFindRec;
+begin
+  Result := '';
+  Dir := 'C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests';
+  if FindFirst(Dir + '\*.item', FindRec) then
   begin
-    Candidate := Candidate + '\steamapps\common\007 First Light\Retail\007FirstLight.exe';
+    repeat
+      if ((FindRec.Attributes and FILE_ATTRIBUTE_DIRECTORY) = 0) and (Pos('.item', FindRec.Name) > 0) then
+      begin
+        if LoadStringFromFile(Dir + '\' + FindRec.Name, ContentRaw) then
+        begin
+          Content := ContentRaw;
+          if Pos('007 First Light', Content) > 0 then
+          begin
+            Location := JsonValue(Content, 'InstallLocation');
+            StringChangeEx(Location, '\\', '\', True);
+            Exe := AddBackslash(Location) + 'Retail\007FirstLight.exe';
+            if FileExists(Exe) then
+            begin
+              Result := Exe;
+              FindClose(FindRec);
+              Exit;
+            end;
+          end;
+        end;
+      end;
+    until not FindNext(FindRec);
+    FindClose(FindRec);
+  end;
+end;
+
+function DetectGame: string;
+var
+  Candidate, SteamPath, SteamLib: string;
+begin
+  Result := '';
+  // Steam registers each installed app under Uninstall\Steam App 3768760.
+  if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 3768760', 'InstallLocation', Candidate) or
+     RegQueryStringValue(HKCU, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 3768760', 'InstallLocation', Candidate) then
+  begin
+    Candidate := AddBackslash(Candidate) + 'Retail\007FirstLight.exe';
     if FileExists(Candidate) then
     begin
       Result := Candidate;
       Exit;
     end;
   end;
+  // Any Steam library folder.
+  if RegQueryStringValue(HKCU, 'Software\Valve\Steam', 'SteamPath', SteamPath) or
+     RegQueryStringValue(HKLM, 'SOFTWARE\WOW6432Node\Valve\Steam', 'InstallPath', SteamPath) then
+  begin
+    Candidate := AddBackslash(SteamPath) + 'steamapps\common\007 First Light\Retail\007FirstLight.exe';
+    if FileExists(Candidate) then
+    begin
+      Result := Candidate;
+      Exit;
+    end;
+    SteamLib := DetectSteamLibraries(SteamPath);
+    if SteamLib <> '' then
+    begin
+      Result := SteamLib;
+      Exit;
+    end;
+  end;
+  // Epic Games Launcher manifests.
+  Candidate := DetectEpicGame();
+  if Candidate <> '' then
+  begin
+    Result := Candidate;
+    Exit;
+  end;
+  // Common default locations.
+  Candidate := 'C:\Games\007 First Light\Retail\007FirstLight.exe';
+  if FileExists(Candidate) then
+  begin
+    Result := Candidate;
+    Exit;
+  end;
   Candidate := 'C:\Program Files (x86)\Steam\steamapps\common\007 First Light\Retail\007FirstLight.exe';
+  if FileExists(Candidate) then
+  begin
+    Result := Candidate;
+    Exit;
+  end;
+  Candidate := 'C:\Program Files\Epic Games\007 First Light\Retail\007FirstLight.exe';
   if FileExists(Candidate) then
   begin
     Result := Candidate;
