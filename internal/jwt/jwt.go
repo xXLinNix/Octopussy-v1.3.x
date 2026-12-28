@@ -20,6 +20,7 @@ import (
 	"log/slog"
 	"math/big"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -75,6 +76,10 @@ type Config struct {
 	// PKCS#8). When empty, an ephemeral 2048-bit key is generated at startup —
 	// fine for dev, since the same in-memory key both signs and verifies.
 	PrivateKeyPEM []byte
+	// TokenFile optionally persists the last issued token. Together with a
+	// stable key it lets a running game survive a server restart, because the
+	// client sends no Authorization header over plain http.
+	TokenFile string
 	// TTL is how long a token stays valid. Defaults to 2 hours (7200s), which
 	// matches the game's observed expires_in.
 	TTL time.Duration
@@ -89,6 +94,8 @@ type Manager struct {
 	x5t    string
 	ttl    time.Duration
 	logger *slog.Logger
+
+	tokenFile string
 
 	tokenMu   sync.RWMutex
 	lastToken string
@@ -116,7 +123,13 @@ func NewManager(cfg Config) (*Manager, error) {
 		logger = slog.Default()
 	}
 
-	return &Manager{key: key, kid: kid, x5t: x5t, ttl: ttl, logger: logger}, nil
+	m := &Manager{key: key, kid: kid, x5t: x5t, ttl: ttl, logger: logger, tokenFile: cfg.TokenFile}
+	if cfg.TokenFile != "" {
+		if b, err := os.ReadFile(cfg.TokenFile); err == nil {
+			m.lastToken = strings.TrimSpace(string(b))
+		}
+	}
+	return m, nil
 }
 
 // loadOrGenerateKey parses a PEM key if given, otherwise generates a fresh one.
@@ -200,6 +213,11 @@ func (m *Manager) Sign(claims Claims) (string, error) {
 
 	m.tokenMu.Lock()
 	m.lastToken = signed
+	if m.tokenFile != "" {
+		if err := os.WriteFile(m.tokenFile, []byte(signed), 0o600); err != nil {
+			m.logger.Warn("could not persist the last token", slog.String("error", err.Error()))
+		}
+	}
 	m.tokenMu.Unlock()
 
 	return signed, nil

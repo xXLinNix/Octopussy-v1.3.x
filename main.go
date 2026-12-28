@@ -67,15 +67,18 @@ func run() error {
 	// An RSA signing key may be provided as a PEM file for a stable kid across
 	// restarts; otherwise an ephemeral key is generated.
 	var keyPEM []byte
+	var tokenFile string
 	if path := os.Getenv("OCTOPUSSY_JWT_KEY_FILE"); path != "" {
 		var err error
 		if keyPEM, err = os.ReadFile(path); err != nil {
 			return err
 		}
+		tokenFile = path + ".token"
 	}
 
 	jwtMgr, err := jwt.NewManager(jwt.Config{
 		PrivateKeyPEM: keyPEM,
+		TokenFile:     tokenFile,
 		TTL:           2 * time.Hour,
 		Logger:        log,
 	})

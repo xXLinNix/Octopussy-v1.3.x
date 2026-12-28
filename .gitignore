@@ -13,3 +13,7 @@
 # Installer staging of the online blob store (copied from the installed server)
 /installer/build/blobs/
 /installer/build/blobdiff.json
+/installer/build/logs/
+
+# Installers are published as GitHub release assets (over the 100 MB file limit)
+/installer/dist/Octopussy-Setup-*.exe

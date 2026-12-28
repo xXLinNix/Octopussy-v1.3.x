@@ -18,7 +18,7 @@ I've forked off from the original work that was done ([thepeacockproject/Octopus
 - **TacSim missions** — start and finish escalations, operations and activities. Completing an escalation tier unlocks the next one, and the full group completes when every tier is done.
 - **Saved progression** — XP, Intel, rank, mission completions, escalation tiers and mission-list unlocks persist in `octopussy.db`.
 - **Blob store** — card art, UI images and menu page data served from the local server (bundled with the installer).
-- **Launcher** — `007Launcher.exe` starts the game pointed at the local server, patching the config host in memory (the game exe on disk is left untouched unless you choose to patch it).
+- **Launcher** — `007Launcher.exe` opens a window to start and stop the server, play, view profiles, back up or reset progress, read logs and change settings. The game is patched in memory; the exe on disk is left untouched unless you choose to patch it.
 - **Save seeding** — optionally seed a fresh profile from a finished offline campaign save (story challenges and unlockables).
 - **Baseline loadout** — every profile owns the Q-Watch, the default gadget slots and the service pistol from the start.
 
@@ -29,9 +29,9 @@ I've forked off from the original work that was done ([thepeacockproject/Octopus
    - The game is detected automatically (Steam, Epic or repack installs); otherwise point the installer at `007FirstLight.exe`.
    - Leave **Install the online blob store** checked so menus, cards and store art render.
    - Optional: start the server with Windows, seed new profiles with a finished campaign, patch the game exe on disk.
-3. Start the server (Start Menu → **Octopussy Server**), then launch the game with the **007 First Light (Octopussy)** shortcut.
+3. Open **Octopussy Launcher** and press **Play**. The server starts by itself if it isn't already running. The **007 First Light (Octopussy)** shortcut does the same without opening the window.
 
-The launcher starts the server itself if it isn't already running. After a server restart, restart the game as well.
+After a server restart, restart the game as well, or turn on **Survive server restarts** in the launcher's settings.
 
 ## Known limitations
 
@@ -46,7 +46,7 @@ Requires Go 1.27+.
 ```bash
 go test ./...
 go build -o Octopussy.exe .
-go build -o 007Launcher.exe ./cmd/007launcher
+go build -ldflags "-H=windowsgui" -o 007Launcher.exe ./cmd/007launcher
 ```
 
 The Windows installer is built with `installer\build-installer.cmd` (needs Go and Inno Setup 6/7); see `installer\README.txt` for details.

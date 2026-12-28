@@ -9,7 +9,7 @@ rem from %LOCALAPPDATA%\Octopussy; set OCTOPUSSY_BLOBS_SRC to use another folder
 rem Usage: build-installer.cmd [path\to\ISCC.exe]
 set "HERE=%~dp0"
 set "ROOT=%HERE%.."
-set "VERSION=1.4.0"
+set "VERSION=1.4.1"
 set "ISCC=%~1"
 if not defined ISCC (
   for %%I in (ISCC.exe) do if not "%%~$PATH:I"=="" set "ISCC=%%~$PATH:I"
@@ -37,7 +37,7 @@ if errorlevel 8 (
 copy /Y "%BLOBS_SRC%\blobdiff.json" "%HERE%build\blobdiff.json" >nul || exit /b 1
 pushd "%ROOT%"
 go build -o "%HERE%build\Octopussy.exe" . || exit /b 1
-go build -o "%HERE%build\007Launcher.exe" ./cmd/007launcher || exit /b 1
+go build -ldflags "-H=windowsgui -X main.version=%VERSION%" -o "%HERE%build\007Launcher.exe" ./cmd/007launcher || exit /b 1
 popd
 "%ISCC%" "%HERE%installer.iss" || exit /b 1
 echo Built: %HERE%dist\Octopussy-Setup-%VERSION%.exe

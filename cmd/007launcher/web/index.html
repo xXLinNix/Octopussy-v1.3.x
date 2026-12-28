@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octopussy Launcher</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="brand"><img src="icon.png" alt="" width="36" height="36"><span>Octopussy</span></div>
+  <a href="#home">Home</a>
+  <a href="#game">Game</a>
+  <a href="#profiles">Profiles</a>
+  <a href="#logs">Logs</a>
+  <a href="#settings">Settings</a>
+  <div class="nav-foot">
+    <span class="state" id="nav-state">Connecting</span>
+    <span class="muted" id="nav-version"></span>
+  </div>
+</nav>
+
+<main>
+  <div id="lost" class="notice bad" hidden>The launcher is no longer running. Open it again from its shortcut.</div>
+
+  <section id="home" hidden>
+    <div class="hero">
+      <div>
+        <h1>007 First Light</h1>
+        <p id="hero-line" class="muted"></p>
+      </div>
+      <button class="primary big" id="play">Play</button>
+    </div>
+
+    <div id="notices"></div>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <h2>Server</h2>
+          <p><span class="state" id="server-state"></span> <span class="muted" id="server-meta"></span></p>
+        </div>
+        <div class="actions">
+          <button id="server-start">Start</button>
+          <button id="server-restart">Restart</button>
+          <button id="server-stop">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="agent-name">Profile</h2>
+      <p class="muted" id="agent-meta"></p>
+      <dl class="stats" id="agent-stats"></dl>
+    </div>
+
+    <div class="panel">
+      <h2>Folders</h2>
+      <div class="actions">
+        <button data-open="install">Install</button>
+        <button data-open="data">Database</button>
+        <button data-open="blobs">Online content</button>
+        <button data-open="logs">Logs</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <h1>Game</h1>
+    <div class="panel">
+      <h2>Location</h2>
+      <form id="path-form" class="inline">
+        <input id="game-path" aria-label="Path to 007FirstLight.exe" spellcheck="false" placeholder="Path to 007FirstLight.exe">
+        <button type="submit">Save</button>
+        <button type="button" id="browse">Browse…</button>
+        <button type="button" id="detect">Detect</button>
+      </form>
+      <div id="detected" class="choices"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Launch options</h2>
+      <p class="muted">Play patches the game in memory each time, so the files on disk stay as they are. Playing without Octopussy starts the unmodified game against the official servers.</p>
+      <div class="actions">
+        <button id="vanilla">Play without Octopussy</button>
+        <button id="game-stop" class="danger">Force quit game</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <h2>Patch on disk</h2>
+        <span class="state" id="patch-state"></span>
+      </div>
+      <p class="muted">Optional. Patch the exe if you want to start the game directly, for example from Steam. The original is kept as 007FirstLight.exe.bak. A game update undoes the patch.</p>
+      <div class="actions">
+        <button id="patch">Patch exe</button>
+        <button id="restore">Undo patch</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <h2>Hosts entries</h2>
+        <span class="state" id="hosts-state"></span>
+      </div>
+      <p class="muted">Optional fallback that sends the game's server names to this PC at the Windows level. Not needed when you start the game from here. Changing it asks for administrator approval.</p>
+      <div class="actions">
+        <button id="hosts-add">Add entries</button>
+        <button id="hosts-remove">Remove entries</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <h2>Online content</h2>
+        <span class="state" id="blob-state"></span>
+      </div>
+      <p class="muted" id="blob-meta"></p>
+      <div class="actions"><button data-open="blobs">Open folder</button></div>
+    </div>
+  </section>
+
+  <section id="profiles" hidden>
+    <h1>Profiles</h1>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Name</th><th class="num">Rank</th><th class="num">XP</th><th class="num">Intel</th><th>Last session</th></tr></thead>
+        <tbody id="profile-rows"></tbody>
+      </table>
+      <p class="muted" id="profiles-empty" hidden>No profiles yet. One is created the first time the game connects to the server.</p>
+    </div>
+
+    <div class="panel" id="detail" hidden>
+      <h2 id="detail-name"></h2>
+      <p class="muted mono" id="detail-id"></p>
+      <details><summary id="sum-missions"></summary><ul id="list-missions" class="ids"></ul></details>
+      <details><summary id="sum-challenges"></summary><ul id="list-challenges" class="ids"></ul></details>
+      <details><summary id="sum-unlockables"></summary><ul id="list-unlockables" class="ids"></ul></details>
+      <h3>Reset</h3>
+      <p class="muted">The database is backed up first. The server must be stopped.</p>
+      <div class="actions">
+        <button class="danger" data-reset="missions">Reset missions</button>
+        <button class="danger" data-reset="challenges">Reset challenges</button>
+        <button class="danger" data-reset="all">Reset whole profile</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <h2>Backups</h2>
+        <div class="actions">
+          <button id="backup">Back up now</button>
+          <button data-open="data">Open folder</button>
+        </div>
+      </div>
+      <table><tbody id="backup-rows"></tbody></table>
+      <p class="muted" id="backups-empty" hidden>No backups yet.</p>
+    </div>
+  </section>
+
+  <section id="logs" hidden>
+    <div class="row">
+      <h1>Logs</h1>
+      <div class="actions">
+        <button id="log-pause" aria-pressed="false">Pause</button>
+        <button id="diag">Copy diagnostics</button>
+        <button data-open="logs">Open folder</button>
+      </div>
+    </div>
+    <div class="row">
+      <fieldset class="levels" id="levels">
+        <legend class="sr">Levels</legend>
+        <label><input type="checkbox" value="ERROR" checked> Errors</label>
+        <label><input type="checkbox" value="WARN" checked> Warnings</label>
+        <label><input type="checkbox" value="INFO" checked> Info</label>
+        <label><input type="checkbox" value="DEBUG"> Debug</label>
+      </fieldset>
+      <span class="muted" id="log-file"></span>
+    </div>
+    <div id="log" class="log" tabindex="0" aria-label="Server log"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Settings</h1>
+    <form id="settings-form">
+      <div class="panel">
+        <h2>Server</h2>
+        <label class="field">
+          <span>Address<small>The game only connects to 127.0.0.1:80. Change this only for testing.</small></span>
+          <input name="addr" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>Start with Windows<small>Starts the server in the background when you sign in.</small></span>
+          <input type="checkbox" name="autostart">
+        </label>
+        <label class="field">
+          <span>Survive server restarts<small>Keeps the same sign-in key, so a running game can stay connected when the server restarts.</small></span>
+          <input type="checkbox" name="stableKey">
+        </label>
+        <label class="field">
+          <span>Detailed logs<small>Records every request. Useful for bug reports, but files can grow by tens of megabytes per session.</small></span>
+          <input type="checkbox" name="dev">
+        </label>
+      </div>
+      <div class="panel">
+        <h2>Data</h2>
+        <label class="field">
+          <span>Finished campaign<small>Completes the story challenges and grants their rewards when the game signs in. Applies to existing profiles too.</small></span>
+          <input type="checkbox" name="seed">
+        </label>
+        <label class="field">
+          <span>Database file<small>Relative paths start at the install folder.</small></span>
+          <input name="dbPath" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>Online content folder<small>Leave empty to use the installed one.</small></span>
+          <input name="blobsDir" spellcheck="false">
+        </label>
+      </div>
+      <div class="panel">
+        <h2>Launcher</h2>
+        <label class="field">
+          <span>Theme</span>
+          <select name="theme"><option value="system">Same as Windows</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+        <label class="field">
+          <span>Keep in tray<small>Closing the window leaves the launcher in the notification area.</small></span>
+          <input type="checkbox" name="tray">
+        </label>
+        <label class="field">
+          <span>Check for updates<small>Looks for a new release on GitHub when the launcher opens. Nothing is downloaded.</small></span>
+          <input type="checkbox" name="checkUpdates">
+        </label>
+      </div>
+      <div class="savebar" id="savebar" hidden>
+        <span>You have unsaved changes.</span>
+        <div class="actions">
+          <button type="button" id="discard">Discard</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button value="no" autofocus>Cancel</button>
+      <button value="yes" class="danger" id="confirm-yes"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

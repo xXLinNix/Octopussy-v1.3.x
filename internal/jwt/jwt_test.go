@@ -1,10 +1,15 @@
 package jwt
 
 import (
+	"crypto/rand"
+	"crypto/rsa"
+	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
+	"encoding/pem"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -179,5 +184,36 @@ func TestExtractBearerHeaders(t *testing.T) {
 				t.Errorf("extractBearer = %q, %v; want %q", got, err, tc.want)
 			}
 		})
+	}
+}
+
+func TestTokenSurvivesRestartWithStableKey(t *testing.T) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := Config{
+		PrivateKeyPEM: pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)}),
+		TokenFile:     filepath.Join(t.TempDir(), "key.token"),
+	}
+	first, err := NewManager(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := first.Sign(Claims{RegisteredClaims: RegisteredClaims{Subject: "p1"}}); err != nil {
+		t.Fatal(err)
+	}
+	second, err := NewManager(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := httptest.NewRecorder()
+	second.Middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if c, ok := ClaimsFrom(r.Context()); !ok || c.Subject != "p1" {
+			t.Errorf("claims = %+v", c)
+		}
+	})).ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/", nil))
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d, want 200", rec.Code)
 	}
 }

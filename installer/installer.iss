@@ -3,7 +3,7 @@
 ; finished-campaign seeding, game exe patching and hosts-file entries.
 
 #define MyAppName "Octopussy Server"
-#define MyAppVersion "1.4.0"
+#define MyAppVersion "1.4.1"
 #define MyAppPublisher "Octopussy"
 #define MyServer "Octopussy.exe"
 #define MyLauncher "007Launcher.exe"
@@ -44,23 +44,36 @@ Source: "build\blobs\*"; DestDir: "{app}\blobs"; Flags: ignoreversion recursesub
 Source: "build\blobdiff.json"; DestDir: "{app}"; Flags: ignoreversion; Tasks: blobs
 
 [Icons]
-Name: "{group}\Octopussy Server"; Filename: "{app}\{#MyServer}"; WorkingDir: "{app}"
-Name: "{group}\007 First Light (Octopussy)"; Filename: "{app}\{#MyLauncher}"; WorkingDir: "{app}"
-Name: "{userdesktop}\007 First Light (Octopussy)"; Filename: "{app}\{#MyLauncher}"; WorkingDir: "{app}"
-Name: "{userstartup}\Octopussy Server"; Filename: "{app}\{#MyServer}"; WorkingDir: "{app}"; Tasks: autostart
+Name: "{group}\Octopussy Launcher"; Filename: "{app}\{#MyLauncher}"; Parameters: "-ui"; WorkingDir: "{app}"
+Name: "{userdesktop}\Octopussy Launcher"; Filename: "{app}\{#MyLauncher}"; Parameters: "-ui"; WorkingDir: "{app}"
+Name: "{group}\007 First Light (Octopussy)"; Filename: "{app}\{#MyLauncher}"; Parameters: "-launch"; WorkingDir: "{app}"
+Name: "{userdesktop}\007 First Light (Octopussy)"; Filename: "{app}\{#MyLauncher}"; Parameters: "-launch"; WorkingDir: "{app}"
+
+[InstallDelete]
+; Replaced by the launcher and the Run entry below.
+Type: files; Name: "{group}\Octopussy Server.lnk"
+Type: files; Name: "{userstartup}\Octopussy Server.lnk"
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\ui-profile"
+Type: files; Name: "{app}\launcher-ui.url"
 
 [Registry]
 Root: HKCU; Subkey: "Environment"; ValueType: string; ValueName: "OCTOPUSSY_ADDR"; ValueData: "127.0.0.1:80"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Environment"; ValueType: string; ValueName: "OCTOPUSSY_SEED_FINISHED_CAMPAIGN"; ValueData: "1"; Flags: uninsdeletevalue; Tasks: seed
 Root: HKCU; Subkey: "Environment"; ValueType: string; ValueName: "OCTOPUSSY_SEED_FINISHED_CAMPAIGN"; ValueData: ""; Flags: deletevalue; Tasks: not seed
+; The launcher's "Start with Windows" setting manages the same value.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Octopussy"; ValueData: """{app}\{#MyLauncher}"" -start-server"; Tasks: autostart
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Octopussy"; Flags: uninsdeletevalue
 
 [Run]
 Filename: "{app}\{#MyLauncher}"; Parameters: "-patch -exe ""{code:GetGamePath}"""; Flags: runhidden waituntilterminated; Tasks: patchgame; Check: HasGamePath
-Filename: "{app}\{#MyServer}"; Description: "Start the Octopussy server now"; Flags: nowait postinstall skipifsilent unchecked; WorkingDir: "{app}"
+Filename: "{app}\{#MyLauncher}"; Parameters: "-ui"; Description: "Open the Octopussy launcher"; Flags: nowait postinstall skipifsilent; WorkingDir: "{app}"
 
 [UninstallRun]
+Filename: "{sys}\taskkill.exe"; Parameters: "/IM {#MyLauncher} /F"; Flags: runhidden; RunOnceId: "killlauncher"
 Filename: "{sys}\taskkill.exe"; Parameters: "/IM {#MyServer} /F"; Flags: runhidden; RunOnceId: "killserver"
-Filename: "{app}\{#MyLauncher}"; Parameters: "-restore -exe ""{code:GetGamePath}"""; Flags: runhidden waituntilterminated; RunOnceId: "restoregame"; Check: HasGamePath
+Filename: "{app}\{#MyLauncher}"; Parameters: "-restore"; Flags: runhidden waituntilterminated; RunOnceId: "restoregame"
 
 [Code]
 const

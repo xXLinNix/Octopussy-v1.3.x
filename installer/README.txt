@@ -3,7 +3,8 @@ Octopussy Server for 007 First Light
 
 What this installs
   Octopussy.exe       local backend for 007 First Light (listens on 127.0.0.1:80)
-  007Launcher.exe     starts the game pointed at the local server
+  007Launcher.exe     the launcher: runs the server, starts the game, and manages
+                      profiles, backups, settings and logs
   gamepath.txt        path to 007FirstLight.exe used by the launcher
   blobs\              the game's online blob store (escalation and store art,
   blobdiff.json       UI images, menu page data) that the game downloads from
@@ -33,32 +34,41 @@ What this installs
     the box.
 
 How to play
-  1. Start the server (Start Menu: "Octopussy Server", or it starts with Windows
-     if you chose that option). The first run creates octopussy.db and logs\
-     in this folder.
-  2. Start the game with the "007 First Light (Octopussy)" shortcut (Desktop or
-     Start Menu). The launcher patches the game in memory, starting Octopussy
-     first if it is not already running.
-  3. If you patched the game exe during setup, you can also start the game
+  1. Open "Octopussy Launcher" (Desktop or Start Menu) and press Play. It starts
+     the server if needed and patches the game in memory. The first run creates
+     octopussy.db and logs\ in this folder.
+  2. The "007 First Light (Octopussy)" shortcut does the same without opening
+     the launcher window.
+  3. Closing the launcher leaves the server running. Stop it on the Home page.
+  4. If you patched the game exe during setup, you can also start the game
      normally.
 
 007Launcher.exe options
-  007Launcher.exe                 launch the game with the in-memory patch
+  007Launcher.exe                 open the launcher window (same as -ui)
+  007Launcher.exe -launch         start the server if needed and launch the game
+  007Launcher.exe -start-server   start the server in the background
   007Launcher.exe -patch          patch 007FirstLight.exe on disk (keeps .bak)
   007Launcher.exe -check          show patch state of the exe
-  007Launcher.exe -restore        restore the exe from 007FirstLight.exe.bak
+  007Launcher.exe -restore        undo the on-disk patch
+  007Launcher.exe -hosts add      add the hosts entries (or: -hosts remove)
   007Launcher.exe -exe <path>     use a specific 007FirstLight.exe
-  007Launcher.exe -no-server      do not try to start Octopussy.exe
+  007Launcher.exe -no-server      launch the game without starting Octopussy.exe
 
-Server environment variables (set in HKCU\Environment by the installer)
+Settings
+  The launcher keeps its settings in launcher.json in this folder and passes
+  them to the server it starts. Until you first save them, it uses the values
+  below that the installer chose.
+
+Server environment variables (set in HKCU\Environment by the installer; used
+when Octopussy.exe is started without the launcher)
   OCTOPUSSY_ADDR                    127.0.0.1:80
   OCTOPUSSY_SEED_FINISHED_CAMPAIGN  1 = new profiles start with the campaign
                                     story challenges completed (if chosen at install)
 
 Progress
   Profiles are stored in octopussy.db in this folder. Back up that file to keep
-  your progress. Delete it to start over.
+  your progress, or use the Profiles page to back up, restore or reset it.
 
 Uninstall
   Removes the program, the hosts block it added and the environment variables;
-  restores the game exe from its .bak if it was patched by the launcher.
+  undoes the game exe patch if it was patched by the launcher.
