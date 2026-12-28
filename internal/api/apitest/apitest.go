@@ -3,6 +3,7 @@ package apitest
 
 import (
 	"io"
+	"io/fs"
 	"log/slog"
 	"testing"
 	"testing/fstest"
@@ -20,6 +21,21 @@ import (
 // fresh (ephemeral-key) JWT manager. It returns the api and a helper
 // that mints a bearer token for the given profile id.
 func NewTestController(t *testing.T) (*controller.Controller, func(userId string) string) {
+	t.Helper()
+	return newTestController(t, testContent(t))
+}
+
+// NewTestControllerWithContent is NewTestController with a custom content tree.
+func NewTestControllerWithContent(t *testing.T, fsys fs.FS) (*controller.Controller, func(userId string) string) {
+	t.Helper()
+	st, err := content.Load(fsys)
+	if err != nil {
+		t.Fatalf("load content: %v", err)
+	}
+	return newTestController(t, st)
+}
+
+func newTestController(t *testing.T, gameContent *content.Store) (*controller.Controller, func(userId string) string) {
 	t.Helper()
 
 	st, err := persistence.Open(persistence.Config{Driver: "sqlite", DSN: ":memory:"})
@@ -43,7 +59,7 @@ func NewTestController(t *testing.T) (*controller.Controller, func(userId string
 		t.Fatalf("epic validator: %v", err)
 	}
 
-	c := controller.New(slog.New(slog.NewTextHandler(io.Discard, nil)), mgr, st, testContent(t), sv, ev)
+	c := controller.New(slog.New(slog.NewTextHandler(io.Discard, nil)), mgr, st, gameContent, sv, ev)
 	api.RegisterRoutes(c)
 
 	token := func(userId string) string {
@@ -69,7 +85,10 @@ func testContent(t *testing.T) *content.Store {
 			`{"id":"aaaaaaaa-0000-4000-8000-000000000001","Ui":{"Title":"Test Mission"},"Group":null}`)},
 		"privacypolicy_pc_en.json": {Data: []byte(`{"view":"menu3.modal.ModalDialogGeneric","type":"gdprconsent"}`)},
 		"challenges.json":          {Data: []byte(`[]`)},
-		"unlockables.json":         {Data: []byte(`[]`)},
+		"unlockables.json": {Data: []byte(`[
+			{"Title":"UI_UNLOCKABLE_GADGET_DEFAULT_WATCH_NAME","Type":"gadget","UnlockableState":{"Id":"default-watch"}},
+			{"Title":"UI_UNLOCKABLE_OUTFIT_CHALLENGE_LOTUS_OUTFIT_NAME","Type":"outfit","UnlockableState":{"Id":"lotus-outfit"}}
+		]`)},
 	}
 	st, err := content.Load(fsys)
 	if err != nil {

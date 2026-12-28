@@ -112,3 +112,66 @@ func TestFinishedCampaignIsIdempotent(t *testing.T) {
 		t.Errorf("rewards granted twice: xp=%d intel=%d", user.XPEarned, user.IntelCurrency)
 	}
 }
+
+func TestBaselineGrantsDefaultUnlockables(t *testing.T) {
+	st := openStore(t)
+	ctx := context.Background()
+
+	fsys := fstest.MapFS{
+		"menu/mission_lists.json":  {Data: []byte(`[]`)},
+		"menu/player_levels.json":  {Data: []byte(`{"XpThresholds":[3950,7900]}`)},
+		"privacypolicy_pc_en.json": {Data: []byte(`{}`)},
+		"missions/.keep":           {Data: []byte(``)},
+		"challenges.json":          {Data: []byte(`[]`)},
+		"unlockables.json": {Data: []byte(`[
+			{"Title":"UI_UNLOCKABLE_GADGET_DEFAULT_WATCH_NAME","Type":"gadget","UnlockableState":{"Id":"u-watch"}},
+			{"Title":"UI_UNLOCKABLE_GADGET_SLOT_DEFAULT_SLOT_DART_A_NAME","Type":"gadget_slot","UnlockableState":{"Id":"u-slot"}},
+			{"Title":"UI_UNLOCKABLE_WEAPON_DEFAULT_SERVICE_PISTOL_NAME","Type":"weapon","UnlockableState":{"Id":"u-pistol"}},
+			{"Title":"UI_UNLOCKABLE_GADGET_SLOT_NA_SLOT_DART_B_NAME","Type":"gadget_slot","UnlockableState":{"Id":"u-slot-b"}},
+			{"Title":"UI_UNLOCKABLE_OUTFIT_CHALLENGE_LOTUS_OUTFIT_NAME","Type":"outfit","UnlockableState":{"Id":"u-outfit"}}
+		]`)},
+	}
+	gameContent, err := content.Load(fsys)
+	if err != nil {
+		t.Fatalf("load content: %v", err)
+	}
+
+	if err := st.EnsureUser(ctx, "user-1", "tester", "steam", "1"); err != nil {
+		t.Fatalf("ensure user: %v", err)
+	}
+
+	added, err := Baseline(ctx, st, gameContent, "user-1")
+	if err != nil {
+		t.Fatalf("baseline: %v", err)
+	}
+	if added != 3 {
+		t.Errorf("added = %d, want 3 default items", added)
+	}
+
+	unlockables, err := st.GetUnlockables(ctx, "user-1")
+	if err != nil {
+		t.Fatalf("get unlockables: %v", err)
+	}
+	owned := map[string]bool{}
+	for _, u := range unlockables {
+		owned[u.UnlockableId] = true
+	}
+	for _, id := range []string{"u-watch", "u-slot", "u-pistol"} {
+		if !owned[id] {
+			t.Errorf("%s not granted", id)
+		}
+	}
+	for _, id := range []string{"u-slot-b", "u-outfit"} {
+		if owned[id] {
+			t.Errorf("%s must not be granted as a default item", id)
+		}
+	}
+
+	again, err := Baseline(ctx, st, gameContent, "user-1")
+	if err != nil {
+		t.Fatalf("second baseline: %v", err)
+	}
+	if again != 0 {
+		t.Errorf("second run added %d, want 0", again)
+	}
+}

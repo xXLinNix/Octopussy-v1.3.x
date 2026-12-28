@@ -102,3 +102,31 @@ func isStory(c content.Challenge) bool {
 	}
 	return false
 }
+
+// Baseline grants the items every profile owns from the start: the default
+// gadget (the Q-Watch), its default gadget slots and the service pistol. It is
+// idempotent, so it can run on every login and existing profiles pick the
+// items up too.
+func Baseline(ctx context.Context, st *persistence.Store, gameContent *content.Store, userId string) (int, error) {
+	owned, err := st.GetUnlockables(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+	have := make(map[string]bool, len(owned))
+	for _, u := range owned {
+		have[u.UnlockableId] = true
+	}
+
+	added := 0
+	for _, u := range gameContent.Unlockables() {
+		if !strings.Contains(u.Title, "_DEFAULT_") || have[u.UnlockableState.Id] {
+			continue
+		}
+		if _, err := st.CreateUnlockable(ctx, userId, u.UnlockableState.Id); err != nil {
+			return added, err
+		}
+		added++
+	}
+
+	return added, nil
+}

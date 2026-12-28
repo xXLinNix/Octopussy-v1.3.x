@@ -226,6 +226,40 @@ func (s *Store) Mission(id string) (Mission, bool) {
 // MissionCount reports how many missions were loaded, for startup logging.
 func (s *Store) MissionCount() int { return len(s.missionOrder) }
 
+// EscalationContext reports whether missionId is one of the tiers of an
+// escalation group: group is the parent mission's id, children its tier ids in
+// play order and index the tier's position in that order.
+func (s *Store) EscalationContext(missionId string) (group string, children []string, index int, ok bool) {
+	for _, id := range s.missionOrder {
+		m := s.missions[id]
+		if m.Group == nil {
+			continue
+		}
+		for i, child := range m.Group.Children {
+			if child == missionId {
+				return id, m.Group.Children, i, true
+			}
+		}
+	}
+	return "", nil, 0, false
+}
+
+// MissionListNext returns the mission that follows missionId in the first
+// MissionList with more than one entry that contains it.
+func (s *Store) MissionListNext(missionId string) (string, bool) {
+	for _, list := range s.missionLists {
+		if len(list.Missions) < 2 {
+			continue
+		}
+		for i, id := range list.Missions {
+			if id == missionId && i+1 < len(list.Missions) {
+				return list.Missions[i+1], true
+			}
+		}
+	}
+	return "", false
+}
+
 // TODO: Create lookup map?
 func (s *Store) Challenge(challengeId string) (Challenge, bool) {
 	return lo.Find(s.challenges, func(item Challenge) bool {

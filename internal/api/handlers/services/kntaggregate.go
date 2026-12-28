@@ -1,8 +1,10 @@
 package services
 
 import (
+	"log/slog"
 	"net/http"
 
+	"github.com/thepeacockproject/Octopussy/internal/api/shared"
 	"github.com/thepeacockproject/Octopussy/internal/content"
 )
 
@@ -35,8 +37,9 @@ type menuContentV2 struct {
 
 // handleGetMenuContentV2 answers game 1.4's GetMenuContentV2 with the same
 // catalog, each mission carrying the per-player package/entitlement lists
-// (empty: nothing beyond the base game is required).
-func (c *Handler) handleGetMenuContentV2(w http.ResponseWriter, _ *http.Request) {
+// (empty: nothing beyond the base game is required) and the player's mission
+// progressions (completed missions and the next tier/entry they unlock).
+func (c *Handler) handleGetMenuContentV2(w http.ResponseWriter, r *http.Request) {
 	doc := c.Content.MenuContent()
 
 	missions := make([]missionV2, 0, len(doc.Missions))
@@ -49,10 +52,20 @@ func (c *Handler) handleGetMenuContentV2(w http.ResponseWriter, _ *http.Request)
 		})
 	}
 
+	progressions := doc.MissionProgressions
+	if userId, ok := shared.GetUserId(r); ok {
+		if loaded, err := c.missionProgressions(r.Context(), userId); err == nil {
+			progressions = loaded
+		} else {
+			c.Log.Error("failed to load mission progressions",
+				slog.String("profile", userId), slog.String("error", err.Error()))
+		}
+	}
+
 	c.WriteJSON(w, http.StatusOK, menuContentV2{
 		MissionLists:        doc.MissionLists,
 		Missions:            missions,
-		MissionProgressions: doc.MissionProgressions,
+		MissionProgressions: progressions,
 		PlayerLevels:        doc.PlayerLevels,
 	})
 }

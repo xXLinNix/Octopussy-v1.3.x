@@ -64,14 +64,19 @@ type MissionGroup struct {
 	Children []string `json:"Children"`
 }
 
+// MissionProgression is one entry of MissionProgressions. Common is null until
+// the mission is completed (and for an open escalation group), Group is null
+// when there is no next mission to unlock.
 type MissionProgression struct {
-	Id        string                   `json:"id"`
-	ProfileId string                   `json:"ProfileId"`
-	MissionId string                   `json:"MissionId"`
-	Common    MissionProgressionCommon `json:"Common"`
-	Group     *MissionProgressionGroup `json:"Group"`
+	Id        string                    `json:"id"`
+	ProfileId string                    `json:"ProfileId"`
+	MissionId string                    `json:"MissionId"`
+	Common    *MissionProgressionCommon `json:"Common"`
+	Group     *MissionProgressionGroup  `json:"Group"`
 }
 
+// MissionProgressionCommon is the completion state of a mission. CompletionTime
+// is a UTC timestamp in the .NET round-trip format (e.g. 2026-12-28T00:15:00.1234567Z).
 type MissionProgressionCommon struct {
 	Completed      bool   `json:"Completed"`
 	CompletionTime string `json:"CompletionTime"`

@@ -148,6 +148,15 @@ func (c *Handler) ensureUser(w http.ResponseWriter, r *http.Request, form url.Va
 		return "", false
 	}
 
+	// Every profile owns the baseline kit (default gadget, slots and sidearm).
+	if added, err := seed.Baseline(r.Context(), c.Persistence, c.Content, userId); err != nil {
+		c.Log.Error("failed to grant baseline unlockables",
+			slog.String("profile", userId), slog.String("error", err.Error()))
+	} else if added > 0 {
+		c.Log.Info("granted baseline unlockables",
+			slog.String("profile", userId), slog.Int("unlockables", added))
+	}
+
 	// Optional: give a fresh profile the online state of a finished campaign.
 	if seed.FinishedCampaignEnabled() {
 		res, err := seed.FinishedCampaign(r.Context(), c.Persistence, c.Content, userId)

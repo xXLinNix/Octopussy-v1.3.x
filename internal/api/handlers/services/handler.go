@@ -2,17 +2,25 @@ package services
 
 import (
 	"net/http"
+	"sync"
 
 	"github.com/thepeacockproject/Octopussy/internal/controller"
 )
 
 type Handler struct {
 	*controller.Controller
+
+	// lastResults holds each player's most recent StopSession result until the
+	// next hub GetForPlay hands it back as SessionResult (memory only, like
+	// the game server's own pending-results cache).
+	lastResultsMu sync.Mutex
+	lastResults   map[string]stopSessionResponse
 }
 
 func NewHandler(controller *controller.Controller) *Handler {
 	return &Handler{
-		controller,
+		Controller:  controller,
+		lastResults: make(map[string]stopSessionResponse),
 	}
 }
 

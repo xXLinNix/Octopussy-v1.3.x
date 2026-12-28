@@ -118,5 +118,15 @@ func migrations() []*gormigrate.Migration {
 				return tx.Migrator().DropTable(&IdentityEntitlement{})
 			},
 		},
+		{
+			// Per-mission completion progress (escalation tiers, mission lists).
+			ID: "0010_user_mission_progressions",
+			Migrate: func(tx *gorm.DB) error {
+				return tx.AutoMigrate(&UserMissionProgression{})
+			},
+			Rollback: func(tx *gorm.DB) error {
+				return tx.Migrator().DropTable(&UserMissionProgression{})
+			},
+		},
 	}
 }

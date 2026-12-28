@@ -85,6 +85,23 @@ type UserChallenge struct {
 	User        User   `gorm:"foreignKey:UserId;references:Id"`
 }
 
+// UserMissionProgression is a player's progress on one mission. A row is
+// created the first time the mission is completed or is part of a completed
+// escalation. Completed is false for an escalation group row that only tracks
+// the next open tier. CompletionTime is a UTC timestamp in the .NET round-trip
+// format; NextMissionId is the mission the escalation group or mission list
+// unlocks next.
+type UserMissionProgression struct {
+	UserId         string    `gorm:"primaryKey;column:user_id"`
+	MissionId      string    `gorm:"primaryKey;column:mission_id"`
+	ProgressionId  string    `gorm:"column:progression_id;not null"`
+	Completed      bool      `gorm:"column:completed;not null;default:false"`
+	CompletionTime string    `gorm:"column:completion_time;not null;default:''"`
+	NextMissionId  string    `gorm:"column:next_mission_id;not null;default:''"`
+	CreatedAt      time.Time `gorm:"column:created_at;not null"`
+	User           User      `gorm:"foreignKey:UserId;references:Id"`
+}
+
 // IdentityEntitlement is a platform entitlement (Steam app or DLC id) an
 // identity was last verified to own.
 type IdentityEntitlement struct {

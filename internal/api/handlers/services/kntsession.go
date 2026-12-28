@@ -1,6 +1,8 @@
 package services
 
 import (
+	"context"
+	"log/slog"
 	"net/http"
 
 	"github.com/thepeacockproject/Octopussy/internal/api/shared"
@@ -20,21 +22,24 @@ type stopSessionRequest struct {
 }
 
 type stopSessionResponse struct {
-	SessionId              string                       `json:"SessionId"`
-	Rewards                stopSessionRewards           `json:"Rewards"`
-	AnyChallengesCompleted bool                         `json:"AnyChallengesCompleted"`
-	MissionId              string                       `json:"MissionId"`
-	TotalRewards           stopSessionRewards           `json:"TotalRewards"`
-	CompletionTime         float64                      `json:"CompletionTime"`
-	SessionProgression     stopSessionProgression       `json:"SessionProgression"`
-	StopReason             int                          `json:"StopReason"`
-	MissionType            *interface{}                 `json:"MissionType"`
-	MissionTier            int                          `json:"MissionTier"`
-	MissionProgressions    []content.MissionProgression `json:"MissionProgressions"`
-	Score                  int                          `json:"Score"`
-	ScoreDetails           *scoreDetails                `json:"ScoreDetails"`
-	ScoreDetailsDiff       *scoreDetails                `json:"ScoreDetailsDiff"`
-	PreviousScore          int                          `json:"PreviousScore"`
+	SessionId              string             `json:"SessionId"`
+	Rewards                stopSessionRewards `json:"Rewards"`
+	AnyChallengesCompleted bool               `json:"AnyChallengesCompleted"`
+	MissionId              string             `json:"MissionId"`
+	TotalRewards           stopSessionRewards `json:"TotalRewards"`
+	// CompletionTime is the 1.3.x name; game 1.4 reads GameTime. Both carry
+	// the session's elapsed time in seconds.
+	CompletionTime      float64                      `json:"CompletionTime"`
+	GameTime            float64                      `json:"GameTime"`
+	SessionProgression  stopSessionProgression       `json:"SessionProgression"`
+	StopReason          int                          `json:"StopReason"`
+	MissionType         any                          `json:"MissionType"`
+	MissionTier         int                          `json:"MissionTier"`
+	MissionProgressions []content.MissionProgression `json:"MissionProgressions"`
+	Score               int                          `json:"Score"`
+	ScoreDetails        *scoreDetails                `json:"ScoreDetails"`
+	ScoreDetailsDiff    *scoreDetails                `json:"ScoreDetailsDiff"`
+	PreviousScore       int                          `json:"PreviousScore"`
 }
 
 type scoreDetails struct {
@@ -75,8 +80,16 @@ type getForPlayDynamic struct {
 }
 
 type getForPlayProgression struct {
-	Group interface{}    `json:"Group"`
-	Hub   *getForPlayHub `json:"Hub"`
+	Group *getForPlayGroupProgression `json:"Group"`
+	Hub   *getForPlayHub              `json:"Hub"`
+}
+
+// getForPlayGroupProgression is the escalation state of a mission: CurrentTier
+// is the next tier to play (one past the highest completed tier) and MaxTier
+// the number of tiers in the group.
+type getForPlayGroupProgression struct {
+	CurrentTier int `json:"CurrentTier"`
+	MaxTier     int `json:"MaxTier"`
 }
 
 type getForPlayHub struct {
@@ -141,6 +154,27 @@ func (c *Handler) handleGetForPlay(w http.ResponseWriter, r *http.Request) {
 	}
 
 	ir := intelAndRank{Intel: user.IntelCurrency, Rank: user.Rank}
+	progression := &getForPlayProgression{
+		Hub: &getForPlayHub{
+			Current:  ir,
+			Previous: ir,
+		},
+	}
+
+	var sessionResult any
+	if body.MissionId == "" || mission.Gameplay.Type == 3 {
+		// The hub: hand back the result of the session that just ended, if any,
+		// so the client can show its summary.
+		if last, ok := c.takeSessionResult(userId); ok {
+			sessionResult = last
+			progression.Hub = &getForPlayHub{
+				Previous: intelAndRank{Intel: last.SessionProgression.Old.Intel, Rank: last.SessionProgression.Old.Level},
+				Current:  intelAndRank{Intel: last.SessionProgression.New.Intel, Rank: last.SessionProgression.New.Level},
+			}
+		}
+	} else {
+		progression.Group = c.groupProgression(ctx, userId, mission)
+	}
 
 	c.WriteJSON(w, http.StatusOK, getForPlayResponse{
 		Static: getForPlayStatic{
@@ -148,16 +182,69 @@ func (c *Handler) handleGetForPlay(w http.ResponseWriter, r *http.Request) {
 		},
 		Dynamic: getForPlayDynamic{
 			NewSessionId:  session.SessionId,
-			SessionResult: nil, // TODO?
-			Progression: &getForPlayProgression{
-				Group: nil,
-				Hub: &getForPlayHub{
-					Current:  ir,
-					Previous: ir,
-				},
-			},
+			SessionResult: sessionResult,
+			Progression:   progression,
 		},
 	})
+}
+
+// groupProgression returns the escalation state for a mission that belongs to
+// an escalation group, or nil when it is not part of one.
+func (c *Handler) groupProgression(ctx context.Context, userId string, mission content.Mission) *getForPlayGroupProgression {
+	if mission.Group == nil {
+		return nil
+	}
+
+	children := mission.Group.Children
+	if len(children) == 0 && mission.Group.Parent != nil && *mission.Group.Parent != "" {
+		if parent, ok := c.Content.Mission(*mission.Group.Parent); ok && parent.Group != nil {
+			children = parent.Group.Children
+		}
+	}
+	n := len(children)
+	if n == 0 {
+		return nil
+	}
+
+	completed := make(map[string]bool)
+	if rows, err := c.Persistence.GetMissionProgressions(ctx, userId); err == nil {
+		for _, row := range rows {
+			if row.Completed {
+				completed[row.MissionId] = true
+			}
+		}
+	}
+
+	tier := 1
+	for i, child := range children {
+		if completed[child] && i+1 < n {
+			tier = i + 2
+		}
+	}
+
+	return &getForPlayGroupProgression{CurrentTier: tier, MaxTier: n}
+}
+
+// rememberSessionResult keeps the last StopSession result for the user until
+// the next hub GetForPlay collects it.
+func (c *Handler) rememberSessionResult(userId string, result stopSessionResponse) {
+	c.lastResultsMu.Lock()
+	defer c.lastResultsMu.Unlock()
+	if c.lastResults == nil {
+		c.lastResults = make(map[string]stopSessionResponse)
+	}
+	c.lastResults[userId] = result
+}
+
+// takeSessionResult returns and clears the user's pending StopSession result.
+func (c *Handler) takeSessionResult(userId string) (stopSessionResponse, bool) {
+	c.lastResultsMu.Lock()
+	defer c.lastResultsMu.Unlock()
+	result, ok := c.lastResults[userId]
+	if ok {
+		delete(c.lastResults, userId)
+	}
+	return result, ok
 }
 
 // TODO: Cleanup
@@ -196,10 +283,20 @@ func (c *Handler) handleStopSession(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// A mission counts as completed once the client reports a score; campaign
+	// missions (Type 2) complete on any stop. Quitting a TacSim mission early
+	// leaves it open and pays nothing.
+	completed := body.Score > 0 || mission.Gameplay.Type == 2
+
 	rewards := stopSessionRewards{
 		Xp:          mission.Gameplay.Rewards.Xp,
 		Intel:       mission.Gameplay.Rewards.Intel,
 		Unlockables: mission.Gameplay.Rewards.Unlockables,
+	}
+	if !completed {
+		rewards.Xp = 0
+		rewards.Intel = 0
+		rewards.Unlockables = []string{}
 	}
 
 	for _, unlockable := range rewards.Unlockables {
@@ -224,27 +321,58 @@ func (c *Handler) handleStopSession(w http.ResponseWriter, r *http.Request) {
 		user.IntelCurrency,
 	}
 
+	// MissionType is the mission's Gameplay.Type, except for the hub (Type 3),
+	// which reports null. MissionTier is the escalation tier (1-based) or 1.
+	missionType := any(nil)
+	if mission.Gameplay.Type != 3 {
+		missionType = mission.Gameplay.Type
+	}
+	missionTier := 1
+	if _, _, index, isTier := c.Content.EscalationContext(session.ContractId); isTier {
+		missionTier = index + 1
+	}
+
+	progressions := []content.MissionProgression{}
+	if completed {
+		changed, err := c.completeMission(ctx, userId, session.ContractId)
+		if err != nil {
+			c.Log.Error("failed to record mission completion",
+				slog.String("profile", userId), slog.String("mission", session.ContractId), slog.String("error", err.Error()))
+		} else {
+			progressions = changed
+		}
+	}
+
+	stopReason := 1
+	if completed {
+		stopReason = 0
+	}
+
 	// TODO: Get previous score from leaderboards
-	c.WriteJSON(w, http.StatusOK, stopSessionResponse{
+	response := stopSessionResponse{
 		SessionId:              session.SessionId,
 		Rewards:                rewards,
 		AnyChallengesCompleted: false,
 		MissionId:              session.ContractId,
 		TotalRewards:           rewards,
 		CompletionTime:         body.GameTime,
+		GameTime:               body.GameTime,
 		SessionProgression: stopSessionProgression{
 			Old: oldProgression,
 			New: newProgression,
 		},
-		StopReason:          0,
-		MissionType:         nil,
-		MissionTier:         0,
-		MissionProgressions: []content.MissionProgression{},
+		StopReason:          stopReason,
+		MissionType:         missionType,
+		MissionTier:         missionTier,
+		MissionProgressions: progressions,
 		Score:               body.Score,
 		ScoreDetails:        &body.ScoreDetails,
 		ScoreDetailsDiff:    nil,
 		PreviousScore:       0,
-	})
+	}
+
+	c.rememberSessionResult(userId, response)
+	c.WriteJSON(w, http.StatusOK, response)
 }
 
 func (c *Handler) handleCompleteActiveChallenge(w http.ResponseWriter, r *http.Request) {
