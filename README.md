@@ -2,18 +2,9 @@
 
 Octopussy is a WIP 007 First Light server emulator.
 
-## Running
+I've forked off from the original work that was done.  We were able to get Octopussy running a local server and having First Light connect to it successfully.  
+Second step was to take pre-existing saves and essentially seed them into the local database.  This was tested a full offline playthrough save.  Challenges, Missions carried over to the new online profile.
 
-(WIP)
-
-## Contributing
-
-(WIP)
-
-## State
-
-- The game can log in and serve most requests.
-- Progression is still a WIP.
 
 ## License
 
