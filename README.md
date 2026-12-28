@@ -12,6 +12,17 @@ I've forked off from the original work that was done ([thepeacockproject/Octopus
 | 1.3.2 | Tested and working |
 | 1.3.0 | Tested and working |
 
+## New launcher
+
+- **Home:** play, start or stop the server, and see your rank, XP, Intel and progress
+- **Game:** find your game install, patch the exe or undo the patch, or play without Octopussy
+- **Profiles:** back up, restore or reset your progress. A backup is made before every restore or reset.
+- **Logs:** watch the server log and copy diagnostics for bug reports
+- **Settings:** start with Windows, tray icon, light or dark theme, finished-campaign seeding, update check and more
+
+<img width="2212" height="1546" alt="image" src="https://github.com/user-attachments/assets/254d3e42-eb2c-4f0f-876a-6a50d36423d7" />
+
+
 ## Features
 
 - **Local backend** — `Octopussy.exe` listens on `127.0.0.1:80` and answers the game's online services: login/Init, menu content, hub, sessions, progression, challenges, inventory/unlockables, leaderboards and custom profile data.
