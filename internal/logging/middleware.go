@@ -72,7 +72,7 @@ func HTTPMiddlewareSimple(logger *slog.Logger) func(http.Handler) http.Handler {
 				}
 
 				method := colorize(methodColor(r.Method), r.Method, colored)
-				path := colorize(colUnderline, r.URL.Path, colored)
+				path := colorize(colUnderline, r.URL.RequestURI(), colored)
 
 				logger.LogAttrs(
 					r.Context(),
@@ -106,7 +106,7 @@ func HTTPMiddlewareDetailed(logger *slog.Logger) func(http.Handler) http.Handler
 				fmt.Sprintf(
 					"%s %s\r\n%s%s\r\n\r\n[Response: %d]\r\n%s%s",
 					r.Method,
-					r.URL.Path,
+					r.URL.RequestURI(),
 					printHeaders(r.Header),
 					shared.ShortHandIf(len(requestBody) == 0, "<empty>", string(requestBody)),
 					rec.status,

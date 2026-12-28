@@ -24,8 +24,12 @@ func (c *Handler) RegisterRoutes() {
 		c.JWT.Middleware(http.HandlerFunc(c.handleGetBlobOfflineCacheDatabaseDiff)))
 
 	// KntAggregateService: serves the aggregated menu content (mission catalog).
+	// Game 1.4 asks for GetMenuContentV2, which carries the same catalog (its
+	// missions may include per-player entitlement fields); serve both.
 	mux.Handle("POST /services/KntAggregateService/GetMenuContent",
 		c.JWT.Middleware(http.HandlerFunc(c.handleGetMenuContent)))
+	mux.Handle("POST /services/KntAggregateService/GetMenuContentV2",
+		c.JWT.Middleware(http.HandlerFunc(c.handleGetMenuContentV2)))
 
 	// CustomProfileDataService: persistent per-profile key/value store. Both run
 	// behind the JWT middleware so the profile id is taken from the bearer token.

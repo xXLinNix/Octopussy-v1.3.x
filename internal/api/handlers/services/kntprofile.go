@@ -38,7 +38,33 @@ type signupIoiAccountResponse struct {
 	BaseUrl      string `json:"BaseUrl"`
 }
 
-func (c *Handler) handleSetClientEntitlements(w http.ResponseWriter, _ *http.Request) {
+type setClientEntitlementsRequest struct {
+	Entitlements []string `json:"entitlements"`
+}
+
+// handleSetClientEntitlements records the platform entitlements the client
+// reports it owns, so GetEntitlements can hand them back (the local server has
+// no way to verify a Steam ticket, and game 1.4 checks ownership before it
+// lets a mission start).
+func (c *Handler) handleSetClientEntitlements(w http.ResponseWriter, r *http.Request) {
+	body, ok := shared.ParseBody[setClientEntitlementsRequest](r)
+	if !ok {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+
+	platform, platformId, ok := shared.GetIdentity(r)
+	if !ok {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+
+	if err := c.Persistence.SetEntitlements(r.Context(), platform, platformId, body.Entitlements); err != nil {
+		c.Log.Error("failed to store client entitlements", slog.String("error", err.Error()))
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
 	w.WriteHeader(http.StatusOK)
 }
 

@@ -28,22 +28,27 @@ func TestSetClientEntitlementsRequiresToken(t *testing.T) {
 	}
 }
 
-func TestSetClientEntitlementsNoop(t *testing.T) {
-	c, token := apitest.NewTestController(t)
-	userId := uuid.Nil.String()
+func TestSetClientEntitlementsStoresEntitlements(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	token := steamLogin(t, c.Handler(), "123")
 
 	rr := httptest.NewRecorder()
-	body := `{"entitlements":["dlc1","dlc2"]}`
+	body := `{"entitlements":["3768760","3950810"]}`
 	req := httptest.NewRequest(http.MethodPost,
 		"/services/KntProfileService/SetClientEntitlements", strings.NewReader(body))
-	req.Header.Set("Authorization", "Bearer "+token(userId))
+	req.Header.Set("Authorization", "Bearer "+token)
 	c.Handler().ServeHTTP(rr, req)
 
 	if rr.Code != http.StatusOK {
-		t.Fatalf("status = %d, want 200", rr.Code)
+		t.Fatalf("status = %d, want 200 (body %s)", rr.Code, rr.Body.String())
 	}
 	if got := strings.TrimSpace(rr.Body.String()); got != "" {
 		t.Errorf("body = %q, want empty", got)
+	}
+
+	resp := getEntitlements(t, c.Handler(), token)
+	if got := strings.Join(resp.PlatformEntitlements, ","); got != "3768760,3950810" {
+		t.Errorf("PlatformEntitlements = %s, want 3768760,3950810", got)
 	}
 }
 
