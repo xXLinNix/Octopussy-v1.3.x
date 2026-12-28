@@ -80,4 +80,4 @@ Octopussy is free and will stay free. If you'd like to support development, you 
 - [Ko-fi — ko-fi.com/xxlinnix](https://ko-fi.com/xxlinnix)
 
 Donations are optional and go toward the server and launcher work — they don't unlock anything.
-google-site-verification: google75a596e86407c27e.html
+
