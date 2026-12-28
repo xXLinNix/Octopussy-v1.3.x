@@ -49,6 +49,13 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 		c.handleOAuthTokenForSteam(w, r, form)
 	case "external_epic":
 		c.handleOAuthTokenForEpic(w, r, form)
+	case "steam":
+		// Steamless dev login: the client fakes a Steam identity with
+		// dev_userid/pId instead of presenting a real Steam ticket.
+		if form.Get("steam_userid") == "" {
+			form.Set("steam_userid", form.Get("dev_userid"))
+		}
+		c.handleOAuthTokenForSteam(w, r, form)
 	default:
 		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "unsupported grant_type"})
 	}

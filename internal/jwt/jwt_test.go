@@ -109,6 +109,31 @@ func TestMiddlewareRejectsMissingToken(t *testing.T) {
 	}
 }
 
+func TestMiddlewareFallsBackToLastIssuedToken(t *testing.T) {
+	m := newTestManager(t)
+	if _, err := m.Sign(Claims{RegisteredClaims: RegisteredClaims{Subject: "profile-abc"}}); err != nil {
+		t.Fatalf("Sign: %v", err)
+	}
+
+	var gotSubject string
+	h := m.Middleware(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		if claims, ok := ClaimsFrom(r.Context()); ok {
+			gotSubject = claims.Subject
+		}
+	}))
+
+	// The patched client speaks http and sends no Authorization header.
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/authentication/api/configuration/Init", nil))
+
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d, want 200", rec.Code)
+	}
+	if gotSubject != "profile-abc" {
+		t.Errorf("subject in context = %q, want profile-abc", gotSubject)
+	}
+}
+
 func TestMiddlewarePassesValidToken(t *testing.T) {
 	m := newTestManager(t)
 	token, err := m.Sign(Claims{RegisteredClaims: RegisteredClaims{Subject: "profile-abc"}})
@@ -133,5 +158,26 @@ func TestMiddlewarePassesValidToken(t *testing.T) {
 	}
 	if gotSubject != "profile-abc" {
 		t.Errorf("subject in context = %q, want profile-abc", gotSubject)
+	}
+}
+
+func TestExtractBearerHeaders(t *testing.T) {
+	for _, tc := range []struct {
+		name, auth, xAuth, want string
+	}{
+		{"x-authorization only", "", "Bearer x", "x"},
+		{"authorization wins", "Bearer a", "Bearer x", "a"},
+		{"malformed authorization does not fall back", "Basic a", "Bearer x", ""},
+		{"x-authorization needs bearer scheme", "", "x", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, "/", nil)
+			req.Header.Set("Authorization", tc.auth)
+			req.Header.Set("X-Authorization", tc.xAuth)
+			got, err := extractBearer(req)
+			if got != tc.want || (err != nil) != (tc.want == "") {
+				t.Errorf("extractBearer = %q, %v; want %q", got, err, tc.want)
+			}
+		})
 	}
 }

@@ -95,3 +95,40 @@ func TestAuthConfigInit(t *testing.T) {
 		t.Errorf("servertimeutc %q not in expected layout: %v", resp.ServerTimeUTC, err)
 	}
 }
+
+func TestAuthConfigInitPost(t *testing.T) {
+	c, token := apitest.NewTestController(t)
+	userId := uuid.Nil.String()
+
+	for _, tc := range []struct {
+		name, header string
+		want         int
+	}{
+		{"no token", "", http.StatusUnauthorized},
+		{"authorization", "Authorization", http.StatusOK},
+		{"x-authorization", "X-Authorization", http.StatusOK},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodPost, "/authentication/api/configuration/Init", nil)
+			if tc.header != "" {
+				req.Header.Set(tc.header, "Bearer "+token(userId))
+			}
+			rr := httptest.NewRecorder()
+			c.Handler().ServeHTTP(rr, req)
+
+			if rr.Code != tc.want {
+				t.Fatalf("status = %d, want %d", rr.Code, tc.want)
+			}
+			if tc.want != http.StatusOK {
+				return
+			}
+			var resp other.AuthConfigInitResponse
+			if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+				t.Fatalf("decode: %v", err)
+			}
+			if resp.ProfileId != userId {
+				t.Errorf("profileid = %q, want %q", resp.ProfileId, userId)
+			}
+		})
+	}
+}

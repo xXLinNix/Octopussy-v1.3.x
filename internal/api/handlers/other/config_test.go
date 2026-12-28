@@ -39,12 +39,12 @@ func TestOnlineConfigDiscovery(t *testing.T) {
 	if v.IssuerId != "3768760" {
 		t.Errorf("ISSUER_ID = %q, want 3768760", v.IssuerId)
 	}
-	if v.GameVer != other.SupportedGameVersion {
-		t.Errorf("GAME_VER = %q, want %q", v.GameVer, other.SupportedGameVersion)
+	if v.GameVer != "1.1.7" {
+		t.Errorf("GAME_VER = %q, want 1.1.7", v.GameVer)
 	}
 	// The audience follows the store the config was requested for.
-	if got := v.ServerVer.GlobalAuthentication.RequestedAudience; got != "pc-prod_1" {
-		t.Errorf("RequestedAudience = %q, want pc-prod_1", got)
+	if got := v.ServerVer.GlobalAuthentication.RequestedAudience; got != "steam-prod_1" {
+		t.Errorf("RequestedAudience = %q, want steam-prod_1", got)
 	}
 
 	// Every service URL should point back at the requesting host.

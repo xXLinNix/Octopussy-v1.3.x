@@ -21,6 +21,7 @@ import (
 	"math/big"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -88,6 +89,9 @@ type Manager struct {
 	x5t    string
 	ttl    time.Duration
 	logger *slog.Logger
+
+	tokenMu   sync.RWMutex
+	lastToken string
 }
 
 // NewManager builds a Manager, generating a signing key when one is not
@@ -193,7 +197,22 @@ func (m *Manager) Sign(claims Claims) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("sign token: %w", err)
 	}
+
+	m.tokenMu.Lock()
+	m.lastToken = signed
+	m.tokenMu.Unlock()
+
 	return signed, nil
+}
+
+// lastIssuedToken returns the most recently signed access token. The client
+// only attaches its Authorization header to https/wss URLs; the patched
+// client speaks plain http, so its later requests arrive without any header
+// and the middleware falls back to the token it was just issued.
+func (m *Manager) lastIssuedToken() string {
+	m.tokenMu.RLock()
+	defer m.tokenMu.RUnlock()
+	return m.lastToken
 }
 
 // randomJTI returns a 16-byte random ID as upper-case hex, matching the jti
@@ -238,9 +257,13 @@ var claimsKey = contextKey{}
 var ErrMissingToken = errors.New("missing bearer token")
 
 // extractBearer pulls the token out of an "Authorization: Bearer <token>"
-// header, mirroring Peacock's extractToken middleware.
+// header, mirroring Peacock's extractToken middleware. IOI clients also send
+// the token in "X-Authorization"; accept either.
 func extractBearer(r *http.Request) (string, error) {
 	header := r.Header.Get("Authorization")
+	if header == "" {
+		header = r.Header.Get("X-Authorization")
+	}
 	if header == "" {
 		return "", ErrMissingToken
 	}
@@ -257,6 +280,11 @@ func (m *Manager) Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		raw, err := extractBearer(r)
 		if err != nil {
+			// Over plain http the client omits the Authorization header
+			// entirely; use the token it obtained from /oauth/token.
+			raw = m.lastIssuedToken()
+		}
+		if raw == "" {
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return
 		}

@@ -18,4 +18,5 @@ func (c *Handler) RegisterRoutes() {
 	mux := c.Mux()
 
 	mux.HandleFunc("GET /health", c.handleHealth)
+	mux.HandleFunc("GET /ping", c.handlePing)
 }
