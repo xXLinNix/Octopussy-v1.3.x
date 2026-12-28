@@ -6,6 +6,7 @@ I've forked off from the original work that was done.  We were able to get Octop
 Second step was to take pre-existing saves and essentially seed them into the local database.  This was tested a full offline playthrough save.  Challenges, Missions carried over to the new online profile.
 
 Tested and working on 1.3.0 and 1.3.2
+Check releases for download
 
 
 ## License
