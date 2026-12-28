@@ -1,3 +1,4 @@
+[google75a596e86407c27e.html](https://github.com/user-attachments/files/36947009/google75a596e86407c27e.html)
 # Octopussy
 
 Octopussy is a local server emulator for **007 First Light**: it runs the game's online services on your own PC, so TacSim, progression, challenges and inventory work offline.
@@ -79,3 +80,4 @@ Octopussy is free and will stay free. If you'd like to support development, you 
 - [Ko-fi — ko-fi.com/xxlinnix](https://ko-fi.com/xxlinnix)
 
 Donations are optional and go toward the server and launcher work — they don't unlock anything.
+google-site-verification: google75a596e86407c27e.html
