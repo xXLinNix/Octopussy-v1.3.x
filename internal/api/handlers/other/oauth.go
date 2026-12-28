@@ -13,6 +13,7 @@ import (
 	"github.com/thepeacockproject/Octopussy/internal/api/shared"
 	"github.com/thepeacockproject/Octopussy/internal/epic"
 	"github.com/thepeacockproject/Octopussy/internal/jwt"
+	"github.com/thepeacockproject/Octopussy/internal/seed"
 	"github.com/thepeacockproject/Octopussy/internal/steam"
 )
 
@@ -145,6 +146,20 @@ func (c *Handler) ensureUser(w http.ResponseWriter, r *http.Request, form url.Va
 		c.Log.Error("failed to persist user", slog.String("error", err.Error()))
 		c.WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not issue token"})
 		return "", false
+	}
+
+	// Optional: give a fresh profile the online state of a finished campaign.
+	if seed.FinishedCampaignEnabled() {
+		res, err := seed.FinishedCampaign(r.Context(), c.Persistence, c.Content, userId)
+		if err != nil {
+			c.Log.Error("failed to seed finished campaign profile",
+				slog.String("profile", userId), slog.String("error", err.Error()))
+		} else if res.Challenges > 0 {
+			c.Log.Info("seeded finished campaign profile",
+				slog.String("profile", userId),
+				slog.Int("challenges", res.Challenges),
+				slog.Int("unlockables", res.Unlockables))
+		}
 	}
 	return userId, true
 }

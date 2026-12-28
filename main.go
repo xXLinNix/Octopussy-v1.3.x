@@ -25,6 +25,7 @@ import (
 	"github.com/thepeacockproject/Octopussy/internal/logging"
 	"github.com/thepeacockproject/Octopussy/internal/persistence"
 	"github.com/thepeacockproject/Octopussy/internal/proxy"
+	"github.com/thepeacockproject/Octopussy/internal/seed"
 	"github.com/thepeacockproject/Octopussy/internal/shared"
 	"github.com/thepeacockproject/Octopussy/internal/steam"
 )
@@ -118,6 +119,9 @@ func run() error {
 		slog.Int("challenges", gameContent.ChallengeCount()),
 		slog.Int("unlockables", gameContent.UnlockableCount()),
 	)
+	if seed.FinishedCampaignEnabled() {
+		log.Info("finished-campaign seeding enabled for new profiles")
+	}
 
 	backendURL := os.Getenv("OCTOPUSSY_BACKEND_URL")
 	if backendURL == "" {
