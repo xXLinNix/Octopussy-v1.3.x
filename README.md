@@ -59,3 +59,12 @@ The Windows installer is built with `installer\build-installer.cmd` (needs Go an
 ## License
 
 All source code in this repository is under the GNU Affero General Public License, v3.0. See [LICENSE](LICENSE) for a full copy.
+
+
+## Support
+
+Octopussy is free and will stay free. If you'd like to support development, you can:
+
+- [Ko-fi — ko-fi.com/xxlinnix](https://ko-fi.com/xxlinnix)
+
+Donations are optional and go toward the server and launcher work — they don't unlock anything.
