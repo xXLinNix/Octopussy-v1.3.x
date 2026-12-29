@@ -1,0 +1,40 @@
+{
+  "id": "0fc09f35-a527-4a17-9fab-63d9432377b7",
+  "Gameplay": {
+    "Checkpoint": "TSIM_Ivy_Alderfly_Tier03",
+    "Tags": [
+      "ivy_alderfly",
+      "online_global"
+    ],
+    "Type": 1,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 100,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "IVY_ALDERFLY_TIER3_COMPLETION_NAME",
+    "Image": "images/tacticalsims/online_hub.jpg",
+    "HighResImage": "images/tacticalsims/online_hub.jpg",
+    "Description": "Ivy_Alderfly_MainObjective_Desc_Tier03",
+    "Location": "Ivy_Alderfly_Location",
+    "Goal": "",
+    "Objectives": [
+      "Ivy_Alderfly_MainObjective_Title",
+      "Ivy_Alderfly_SubObjective_Title"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": {
+    "Parent": "728d5de6-c614-482f-97f7-997bc872e6c4",
+    "Children": null
+  }
+}

@@ -27,7 +27,8 @@ func (s *Store) GetCurrentSessionByUser(ctx context.Context, userId string) (Use
 
 	err := s.db.WithContext(ctx).
 		Where("user_id = ?", userId).
-		Order("created_at DESC").
+		// rowid breaks ties when two sessions start within the same timestamp tick.
+		Order("created_at DESC, rowid DESC").
 		First(&row).
 		Error
 

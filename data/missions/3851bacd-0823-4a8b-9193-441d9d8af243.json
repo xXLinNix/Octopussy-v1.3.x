@@ -1,0 +1,37 @@
+{
+  "id": "3851bacd-0823-4a8b-9193-441d9d8af243",
+  "Gameplay": {
+    "Checkpoint": "TSIM_ROSE_FRUITFLY",
+    "Tags": [
+      "rose_fruitfly",
+      "online_global"
+    ],
+    "Type": 0,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 300,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Rose_Fruitfly_Name",
+    "Image": "images/tacticalsims/operations/rose/s_rose_firefly.jpg",
+    "HighResImage": "images/tacticalsims/operations/rose/rose_firefly.jpg",
+    "Description": "Rose_Fruitfly_Desc",
+    "Location": "Rose_Fruitfly_Location_Name",
+    "Goal": "Rose_Fruitfly_Goal_Name",
+    "Objectives": [
+      "ROSE_FRUITFLY_OBJECTIVE_TITLE_774VD7E",
+      "ROSE_FRUITFLY_OBJECTIVE_TITLE_744VD7E"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}

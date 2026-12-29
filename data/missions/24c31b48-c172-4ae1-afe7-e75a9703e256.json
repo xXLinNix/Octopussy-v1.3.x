@@ -1,0 +1,40 @@
+{
+  "id": "24c31b48-c172-4ae1-afe7-e75a9703e256",
+  "Gameplay": {
+    "Checkpoint": "Pepper_RedRoom_Escalation_Tier2",
+    "Tags": [
+      "redroomescalation",
+      "online_global"
+    ],
+    "Type": 1,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 100,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "PEPPER_EXHIBITION_TIER2_TITLE_3484M5MQ",
+    "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket.jpg",
+    "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket.jpg",
+    "Description": "PEPPER_EXHIBITION_TIER2_DESCRIPTION_1523TY0",
+    "Location": "PEPPER_EXHIBITION_LOCATION_828YVXB",
+    "Goal": "",
+    "Objectives": [
+      "PEPPER_EXHIBITION_TIER2_OBJECTIVE_659PK2D",
+      "PEPPER_EXHIBITION_OBJECTIVE_2877-_MQ"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": {
+    "Parent": "c48441df-fc6d-4cb9-8bfc-5ee3d9be99b6",
+    "Children": null
+  }
+}

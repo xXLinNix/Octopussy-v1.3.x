@@ -9252,5 +9252,599 @@
       "IsSpoiler": true,
       "SpoilerRequiredCheckpoint": ""
     }
+  },
+  {
+    "Definition": {
+      "Id": "cae98534-55a6-4d30-9a66-f19e7c663d93",
+      "Name": "TSIM_ARENAS_COMPLETEARENA01_TITLE",
+      "Description": "TSIM_ARENAS_COMPLETEARENA01_DESC"
+    },
+    "State": {
+      "Id": "cae98534-55a6-4d30-9a66-f19e7c663d93",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "cae98534-55a6-4d30-9a66-f19e7c663d93",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_completefullrun.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/completefullrun.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "08a96aeb-c97a-4f72-b325-1c336dd9296f",
+      "Name": "TSIM_ARENAS_COMPLETEARENA03_TITLE",
+      "Description": "TSIM_ARENAS_COMPLETEARENA03_DESC"
+    },
+    "State": {
+      "Id": "08a96aeb-c97a-4f72-b325-1c336dd9296f",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "08a96aeb-c97a-4f72-b325-1c336dd9296f",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_completefullrun.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/completefullrun.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "6ed10194-98f8-484c-a1e7-f5e2dce49a5f",
+      "Name": "TSIM_ARENAS_COMPLETEARENA07_TITLE",
+      "Description": "TSIM_ARENAS_COMPLETEARENA07_DESC"
+    },
+    "State": {
+      "Id": "6ed10194-98f8-484c-a1e7-f5e2dce49a5f",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "6ed10194-98f8-484c-a1e7-f5e2dce49a5f",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_completefullrun.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/completefullrun.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "9f2d3fb1-c7ce-4795-8bd2-c5483e1cb766",
+      "Name": "TSIM_ARENAS_COMPLETEFULLRUN_TITLE",
+      "Description": "TSIM_ARENAS_COMPLETEFULLRUN_DESC"
+    },
+    "State": {
+      "Id": "9f2d3fb1-c7ce-4795-8bd2-c5483e1cb766",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "9f2d3fb1-c7ce-4795-8bd2-c5483e1cb766",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_completefullrun.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/completefullrun.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "9f776d2f-4350-4cdd-af44-8d6e51609e7e",
+      "Name": "TSIM_ARENAS_STEALTHSPECIALIST01_TITLE",
+      "Description": "TSIM_ARENAS_STEALTHSPECIALIST01_DESC"
+    },
+    "State": {
+      "Id": "9f776d2f-4350-4cdd-af44-8d6e51609e7e",
+      "ProgressMax": 10
+    },
+    "KntDefinition": {
+      "Id": "9f776d2f-4350-4cdd-af44-8d6e51609e7e",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_stealthspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/stealthspecialist.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "15ed0ffc-c99d-4a75-b37a-3538cbdb6685",
+      "Name": "TSIM_ARENAS_STEALTHSPECIALIST02_TITLE",
+      "Description": "TSIM_ARENAS_STEALTHSPECIALIST02_DESC"
+    },
+    "State": {
+      "Id": "15ed0ffc-c99d-4a75-b37a-3538cbdb6685",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "15ed0ffc-c99d-4a75-b37a-3538cbdb6685",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_stealthspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/stealthspecialist.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "28a47316-b50a-41b2-b22c-cda0e63d81b4",
+      "Name": "TSIM_ARENAS_STEALTHSPECIALIST03_TITLE",
+      "Description": "TSIM_ARENAS_STEALTHSPECIALIST03_DESC"
+    },
+    "State": {
+      "Id": "28a47316-b50a-41b2-b22c-cda0e63d81b4",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "28a47316-b50a-41b2-b22c-cda0e63d81b4",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_stealthspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/stealthspecialist.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "c62a41aa-6965-45c1-8ef6-54dac4fb4edf",
+      "Name": "TSIM_ARENAS_MELEESPECIALIST01_TITLE",
+      "Description": "TSIM_ARENAS_MELEESPECIALIST01_DESC"
+    },
+    "State": {
+      "Id": "c62a41aa-6965-45c1-8ef6-54dac4fb4edf",
+      "ProgressMax": 10
+    },
+    "KntDefinition": {
+      "Id": "c62a41aa-6965-45c1-8ef6-54dac4fb4edf",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_meleespecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/meleespecialist.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "a50184ed-9d6c-462d-8d2b-e63a3c55d714",
+      "Name": "TSIM_ARENAS_MELEESPECIALIST02_TITLE",
+      "Description": "TSIM_ARENAS_MELEESPECIALIST02_DESC"
+    },
+    "State": {
+      "Id": "a50184ed-9d6c-462d-8d2b-e63a3c55d714",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "a50184ed-9d6c-462d-8d2b-e63a3c55d714",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_meleespecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/meleespecialist.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "79b929c8-4025-43bc-8e4e-efce547ceb11",
+      "Name": "TSIM_ARENAS_MELEESPECIALIST03_TITLE",
+      "Description": "TSIM_ARENAS_MELEESPECIALIST03_DESC"
+    },
+    "State": {
+      "Id": "79b929c8-4025-43bc-8e4e-efce547ceb11",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "79b929c8-4025-43bc-8e4e-efce547ceb11",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_meleespecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/meleespecialist.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "f06004eb-5c06-4d44-a96e-979d058329d1",
+      "Name": "TSIM_ARENAS_BLUFFSPECIALIST01_TITLE",
+      "Description": "TSIM_ARENAS_BLUFFSPECIALIST01_DESC"
+    },
+    "State": {
+      "Id": "f06004eb-5c06-4d44-a96e-979d058329d1",
+      "ProgressMax": 10
+    },
+    "KntDefinition": {
+      "Id": "f06004eb-5c06-4d44-a96e-979d058329d1",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_bluffspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/bluffspecialist.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "69fe05f6-d1d0-47a8-b5ce-e1cb337f4f6b",
+      "Name": "TSIM_ARENAS_BLUFFSPECIALIST02_TITLE",
+      "Description": "TSIM_ARENAS_BLUFFSPECIALIST02_DESC"
+    },
+    "State": {
+      "Id": "69fe05f6-d1d0-47a8-b5ce-e1cb337f4f6b",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "69fe05f6-d1d0-47a8-b5ce-e1cb337f4f6b",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_bluffspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/bluffspecialist.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "3805a8be-a059-410b-b64e-cc6c38dd14b0",
+      "Name": "TSIM_ARENAS_BLUFFSPECIALIST03_TITLE",
+      "Description": "TSIM_ARENAS_BLUFFSPECIALIST03_DESC"
+    },
+    "State": {
+      "Id": "3805a8be-a059-410b-b64e-cc6c38dd14b0",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "3805a8be-a059-410b-b64e-cc6c38dd14b0",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_bluffspecialist.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/bluffspecialist.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "4f4b3304-74a2-4c23-af5e-63b9765eb9eb",
+      "Name": "TSIM_ARENAS_SILENTTAKEDOWNS01_TITLE",
+      "Description": "TSIM_ARENAS_SILENTTAKEDOWNS01_DESC"
+    },
+    "State": {
+      "Id": "4f4b3304-74a2-4c23-af5e-63b9765eb9eb",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "4f4b3304-74a2-4c23-af5e-63b9765eb9eb",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_silenttakedowns.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/silenttakedowns.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "349a9e4c-7610-4824-8864-54809f3921ed",
+      "Name": "TSIM_ARENAS_SILENTTAKEDOWNS02_TITLE",
+      "Description": "TSIM_ARENAS_SILENTTAKEDOWNS02_DESC"
+    },
+    "State": {
+      "Id": "349a9e4c-7610-4824-8864-54809f3921ed",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "349a9e4c-7610-4824-8864-54809f3921ed",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_silenttakedowns.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/silenttakedowns.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "12db422b-45ac-43f8-b921-f2a29e9d2cc0",
+      "Name": "TSIM_ARENAS_SILENTTAKEDOWNS03_TITLE",
+      "Description": "TSIM_ARENAS_SILENTTAKEDOWNS03_DESC"
+    },
+    "State": {
+      "Id": "12db422b-45ac-43f8-b921-f2a29e9d2cc0",
+      "ProgressMax": 100
+    },
+    "KntDefinition": {
+      "Id": "12db422b-45ac-43f8-b921-f2a29e9d2cc0",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_silenttakedowns.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/silenttakedowns.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "d62aea54-fd4c-4e99-bc8e-d1e7ccdaaca3",
+      "Name": "TSIM_ARENAS_TIMEDARENA01_TITLE",
+      "Description": "TSIM_ARENAS_TIMEDARENA01_DESC"
+    },
+    "State": {
+      "Id": "d62aea54-fd4c-4e99-bc8e-d1e7ccdaaca3",
+      "ProgressMax": 10
+    },
+    "KntDefinition": {
+      "Id": "d62aea54-fd4c-4e99-bc8e-d1e7ccdaaca3",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_speedrunner.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/speedrunner.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "c98e67a0-17f6-463c-b377-7db35617afcd",
+      "Name": "TSIM_ARENAS_TIMEDARENA02_TITLE",
+      "Description": "TSIM_ARENAS_TIMEDARENA02_DESC"
+    },
+    "State": {
+      "Id": "c98e67a0-17f6-463c-b377-7db35617afcd",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "c98e67a0-17f6-463c-b377-7db35617afcd",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_speedrunner.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/speedrunner.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "3279c609-f730-4389-8c65-598511a7e7d8",
+      "Name": "TSIM_ARENAS_TIMEDARENA03_TITLE",
+      "Description": "TSIM_ARENAS_TIMEDARENA03_DESC"
+    },
+    "State": {
+      "Id": "3279c609-f730-4389-8c65-598511a7e7d8",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "3279c609-f730-4389-8c65-598511a7e7d8",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_speedrunner.png",
+      "HighResImage": "images/tacticalsims/arenas/challenges/speedrunner.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "2ae72628-736b-4795-b35a-09c9d33a0bd8",
+      "Name": "TSIM_ARENAS_MARKSMANSPECIALIST01_TITLE_290KCXS",
+      "Description": "TSIM_ARENAS_MARKSMANSPECIALIST01_DESC_2045ZAJT"
+    },
+    "State": {
+      "Id": "2ae72628-736b-4795-b35a-09c9d33a0bd8",
+      "ProgressMax": 25
+    },
+    "KntDefinition": {
+      "Id": "2ae72628-736b-4795-b35a-09c9d33a0bd8",
+      "Tags": [
+        "arenas",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_marksmanspecialist.jpg",
+      "HighResImage": "images/tacticalsims/arenas/challenges/marksmanspecialist.jpg",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "0d62244b-2697-4015-ab92-185d6de5debc",
+      "Name": "TSIM_ARENAS_MARKSMANSPECIALIST02_TITLE_530092M1",
+      "Description": "TSIM_ARENAS_MARKSMANSPECIALIST02_DESC_1594FWR0"
+    },
+    "State": {
+      "Id": "0d62244b-2697-4015-ab92-185d6de5debc",
+      "ProgressMax": 50
+    },
+    "KntDefinition": {
+      "Id": "0d62244b-2697-4015-ab92-185d6de5debc",
+      "Tags": [
+        "arenas",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_marksmanspecialist.jpg",
+      "HighResImage": "images/tacticalsims/arenas/challenges/marksmanspecialist.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "7bda6f4a-d0a9-4e84-b747-9698d42258b2",
+      "Name": "TSIM_ARENAS_MARKSMANSPECIALIST03_TITLE_3026S2RW",
+      "Description": "TSIM_ARENAS_MARKSMANSPECIALIST03_DESC_4129_DUE"
+    },
+    "State": {
+      "Id": "7bda6f4a-d0a9-4e84-b747-9698d42258b2",
+      "ProgressMax": 100
+    },
+    "KntDefinition": {
+      "Id": "7bda6f4a-d0a9-4e84-b747-9698d42258b2",
+      "Tags": [
+        "arenas",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/arenas/challenges/s_marksmanspecialist.jpg",
+      "HighResImage": "images/tacticalsims/arenas/challenges/marksmanspecialist.jpg",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
   }
 ]

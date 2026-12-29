@@ -1,0 +1,34 @@
+{
+  "id": "47e12601-055c-418d-8cdc-b32917f3efc6",
+  "Gameplay": {
+    "Checkpoint": "TSIM_Arenas_HUB",
+    "Tags": [
+      "arenas",
+      "online_global"
+    ],
+    "Type": 4,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 0,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "UI_MENU_ONLINE_ARENAS",
+    "Image": "images/Store/PatchNews/03/PatchNews_DoubleOrDie.png",
+    "HighResImage": "images/Store/PatchNews/03/PatchNews_DoubleOrDie.png",
+    "Description": "TSIM_Arenas_MissionSelect_ArenaDescription",
+    "Location": "TSIM_Arenas_MissionSelect_Locations",
+    "Goal": "",
+    "Objectives": [],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}
