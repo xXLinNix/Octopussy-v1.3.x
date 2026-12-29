@@ -1,7 +1,7 @@
 {
-  "id": "12b8d6bf-1e52-4eaf-b00a-25d0232c56b4",
+  "id": "05452ca4-0c99-480f-af9d-6a8388a513c5",
   "Gameplay": {
-    "Checkpoint": "Pepper_RedRoom_Escalation_Tier3",
+    "Checkpoint": "Pepper_RedRoom_Escalation_Tier1",
     "Tags": [
       "redroomescalation",
       "online_global"
@@ -17,14 +17,14 @@
     "Entitlements": []
   },
   "Ui": {
-    "Title": "PEPPER_EXHIBITION_TIER3_TITLE_1012H6RF",
+    "Title": "PEPPER_EXHIBITION_TIER1_TITLE_2886SKVR",
     "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket.jpg",
     "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket.jpg",
-    "Description": "PEPPER_EXHIBITION_TIER3_DESCRIPTION_801A0KE",
+    "Description": "PEPPER_EXHIBITION_TIER1_DESCRIPTION_403LZUD",
     "Location": "PEPPER_EXHIBITION_LOCATION_828YVXB",
     "Goal": "",
     "Objectives": [
-      "PEPPER_EXHIBITION_TIER3_OBJECTIVE_1224XLBD",
+      "PEPPER_EXHIBITION_TIER1_OBJECTIVE_2429EXPG",
       "PEPPER_EXHIBITION_OBJECTIVE_2877-_MQ"
     ],
     "Requirements": [],
