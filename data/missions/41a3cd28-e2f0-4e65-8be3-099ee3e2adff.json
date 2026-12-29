@@ -1,5 +1,5 @@
 {
-  "id": "3851bacd-0823-4a8b-9193-441d9d8af243",
+  "id": "41a3cd28-e2f0-4e65-8be3-099ee3e2adff",
   "Gameplay": {
     "Checkpoint": "TSIM_ROSE_FRUITFLY",
     "Tags": [
@@ -17,15 +17,14 @@
     "Entitlements": []
   },
   "Ui": {
-    "Title": "Rose_Fruitfly_Name",
+    "Title": "Clean infiltration+",
     "Image": "images/tacticalsims/operations/rose/s_rose_firefly.jpg",
     "HighResImage": "images/tacticalsims/operations/rose/rose_firefly.jpg",
-    "Description": "Rose_Fruitfly_Desc",
-    "Location": "Rose_Fruitfly_Location_Name",
-    "Goal": "Rose_Fruitfly_Goal_Name",
+    "Description": "Rose_Firefly_Desc",
+    "Location": "Rose_Firefly_Location_Name",
+    "Goal": "Rose_Firefly_Goal_Name",
     "Objectives": [
-      "ROSE_FRUITFLY_OBJECTIVE_TITLE_774VD7E",
-      "ROSE_FRUITFLY_OBJECTIVE_TITLE_744VD7E"
+      "Rose_Firefly_Goal_Name"
     ],
     "Requirements": [],
     "ShortDescription": ""

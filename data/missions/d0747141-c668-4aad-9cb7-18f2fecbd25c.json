@@ -1,7 +1,7 @@
 {
-  "id": "0fc09f35-a527-4a17-9fab-63d9432377b7",
+  "id": "d0747141-c668-4aad-9cb7-18f2fecbd25c",
   "Gameplay": {
-    "Checkpoint": "TSIM_Ivy_Alderfly_Tier03",
+    "Checkpoint": "TSIM_Ivy_Alderfly_Tier01",
     "Tags": [
       "ivy_alderfly",
       "online_global"
@@ -17,10 +17,10 @@
     "Entitlements": []
   },
   "Ui": {
-    "Title": "IVY_ALDERFLY_TIER3_COMPLETION_NAME",
+    "Title": "IVY_ALDERFLY_TIER1_COMPLETION_NAME",
     "Image": "images/tacticalsims/online_hub.jpg",
     "HighResImage": "images/tacticalsims/online_hub.jpg",
-    "Description": "Ivy_Alderfly_MainObjective_Desc_Tier03",
+    "Description": "Ivy_Alderfly_MainObjective_Desc_Tier01",
     "Location": "Ivy_Alderfly_Location",
     "Goal": "",
     "Objectives": [
