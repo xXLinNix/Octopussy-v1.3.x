@@ -27,12 +27,24 @@ I've forked off from the original work that was done ([thepeacockproject/Octopus
 ## Features
 
 - **Local backend** — `Octopussy.exe` listens on `127.0.0.1:80` and answers the game's online services: login/Init, menu content, hub, sessions, progression, challenges, inventory/unlockables, leaderboards and custom profile data.
-- **TacSim missions** — start and finish escalations, operations and activities. Completing an escalation tier unlocks the next one, and the full group completes when every tier is done.
+- **TacSim missions** — start and finish escalations, operations and activities, including the 1.4 **Double or Die** arenas mode. Completing an escalation tier unlocks the next one, and the full group completes when every tier is done.
+- **1.4 DLC content** — Double or Die (Arenas) and its challenges, the Shutdown escalation, The escape and Clean infiltration+ operations (see [Game content](#game-content)).
 - **Saved progression** — XP, Intel, rank, mission completions, escalation tiers and mission-list unlocks persist in `octopussy.db`.
 - **Blob store** — card art, UI images and menu page data served from the local server (bundled with the installer).
 - **Launcher** — `007Launcher.exe` opens a window to start and stop the server, play, view profiles, back up or reset progress, read logs and change settings. The game is patched in memory; the exe on disk is left untouched unless you choose to patch it.
 - **Save seeding** — optionally seed a fresh profile from a finished offline campaign save (story challenges and unlockables).
 - **Baseline loadout** — every profile owns the Q-Watch, the default gadget slots and the service pistol from the start.
+
+## Game content
+
+Missions, challenges and unlockables are served from the data in `data\`:
+
+- **Base content** — the campaign, Operations, Activities and Escalations (including The Workshop and Extraction Avenues).
+- **Double or Die** (You Only Live Once DLC, 1.4) — the TacSim Arenas mode: the **Double or Die** button in the TacSim hub, its briefing, the arena run itself, and its 22 challenges (First / Third / Seventh arena, Didn't die, Infiltration / Brawler / Bluff / Marksman / Silent takedowns / Speed runner 1–3).
+- **Shutdown** — a three-tier Escalation (MI6 Operations).
+- **The escape** — an Operation (Aleph, Mauritania).
+- **Clean infiltration+** — an Operation (Slovakia laundry).
+- **The exhibition** — a three-tier Escalation. This is unfinished content in the game data: the level loads, but its combat setup is not in the game files, so the enemies cannot be engaged.
 
 ## Install
 
@@ -47,7 +59,11 @@ After a server restart, restart the game as well, or turn on **Survive server re
 
 ## Known limitations
 
-- Game content (missions, challenges, unlockables) is from the 1.3.x data capture, so content added in 1.4 may be missing.
+- **1.4 unlockables are not added yet**: the G2 Glasses gadget, Missile Pen upgrades, new weapons and outfits. Unlockables are still the 1.3.x set.
+- **The exhibition** loads the Kensington museum but cannot be played as a fight (unfinished content in the game data).
+- **Clean infiltration+** card title shows as `[CLEAN INFILTRATION+]` — its loc resource isn't loaded by the 1.4 client.
+- **"How you dune?"** activity is not added (no checkpoint found in the game files).
+- Art for the added missions reuses existing images where the 1.4 art has no recoverable path.
 - Leaderboards are static (no real online players).
 - `CompleteCachedChallenges` is not implemented yet.
 
