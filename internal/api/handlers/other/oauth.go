@@ -170,6 +170,16 @@ func (c *Handler) ensureUser(w http.ResponseWriter, r *http.Request, form url.Va
 				slog.Int("unlockables", res.Unlockables))
 		}
 	}
+
+	// Gadget slots B/C unlock once the profile reaches the required rank and
+	// checkpoint; grant them now that seeding may have raised the rank.
+	if added, err := seed.GrantEligibleSlots(r.Context(), c.Persistence, c.Content, userId); err != nil {
+		c.Log.Error("failed to grant eligible gadget slots",
+			slog.String("profile", userId), slog.String("error", err.Error()))
+	} else if added > 0 {
+		c.Log.Info("granted eligible gadget slots",
+			slog.String("profile", userId), slog.Int("unlockables", added))
+	}
 	return userId, true
 }
 

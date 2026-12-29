@@ -2058,5 +2058,363 @@
     "Unlocks": [],
     "Type": "weapon",
     "Category": "shotgun"
+  },
+  {
+    "Title": "UI_Gadgets_G2GlassesGadget",
+    "Description": "UI_Gadgets_G2GlassesGadget_Description_Long",
+    "Image": "images/TacticalSims/unlockables/gadget_intel_shop_qglasses.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "0801d362-036a-48c5-ad07-cf63be609c3f"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "gadget",
+    "Category": "gadget"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_RADIUS_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_RADIUS_DESC",
+    "Image": "images/TacticalSims/unlockables/gadget_upgrades/Upgrade_RadiusIncrease.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "33bad293-09f9-4e72-be1e-44ae40f10850"
+    },
+    "RequiredLevel": 15,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "gadget_upgrade",
+    "Category": "gadget_missile"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_BURST_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_BURST_DESC",
+    "Image": "images/TacticalSims/unlockables/gadget_upgrades/upgrade_missileburst.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "bb1aa723-ba4a-4a0f-b658-126509632cc4"
+    },
+    "RequiredLevel": 16,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "gadget_upgrade",
+    "Category": "gadget_missile"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_ELECTRIC_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_MISSILEPEN_ELECTRIC_DESC",
+    "Image": "images/TacticalSims/unlockables/gadget_upgrades/upgrade_electric.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "762a1357-c76d-4730-b570-f12ddfcaa001"
+    },
+    "RequiredLevel": 17,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "gadget_upgrade",
+    "Category": "gadget_missile"
+  },
+  {
+    "Title": "UI_WEAPONNAMES_KSBURST_123113J_",
+    "Description": "UI_WEAPONNAMES_DESC_KSBURST_4381SS3F",
+    "Image": "images/TacticalSims/weapons/pngs/pistol_ks_burst_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "91ab1552-9ca0-4580-a758-a6972a84a19b"
+    },
+    "RequiredLevel": 10,
+    "PriceCurrency": "Intel",
+    "PriceValue": 3000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "pistol"
+  },
+  {
+    "Title": "UI_WEAPONNAMES_ZUKOVSKY95_911XQ-S",
+    "Description": "UI_WEAPONNAMES_DESC_ZUKOVSKY95_215-_X",
+    "Image": "images/TacticalSims/weapons/pngs/ar_zukovsky95ar_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "3d236b74-900c-46b1-bf5a-e9e65e0ff96d"
+    },
+    "RequiredLevel": 13,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "ar"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_WEAPON_GILDED_SMG_NAME_4406ZIT8",
+    "Description": "UI_UNLOCKABLE_WEAPON_GILDED_SMG_DESC_488-J-6",
+    "Image": "images/TacticalSims/weapons/pngs/smg_gilded_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "05a55a2a-1745-443c-ba41-21902a030015"
+    },
+    "RequiredLevel": 20,
+    "PriceCurrency": "Intel",
+    "PriceValue": 15000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "smg"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_WEAPON_SKIN_INTEL_SHOP_HOARFROST_NAME",
+    "Description": "UI_UNLOCKABLE_WEAPON_SKIN_INTEL_SHOP_HOARFROST_DESC",
+    "Image": "images/TacticalSims/weapons/pngs/pistol_servicepistol_silenced_hoarfrost_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "8f75c791-cc47-4f88-8242-7917fb53943f"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon_skin",
+    "Category": "pistol"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_WEAPON_SKIN_INTEL_SHOP_WRAITH_NAME",
+    "Description": "UI_UNLOCKABLE_WEAPON_SKIN_INTEL_SHOP_WRAITH_DESC",
+    "Image": "images/TacticalSims/weapons/pngs/rifle_boltaction_wraith_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "bfd2bbf5-cc13-449a-b8d6-d94764a90945"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon_skin",
+    "Category": "rifle"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_COCACOLA_FOREST_OPERATIVE_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_COCACOLA_FOREST_OPERATIVE_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_cocacola_forest_operative.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "c7d77370-3e30-4bca-a0b4-dd3a6340a55c"
+    },
+    "RequiredLevel": 13,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "tactical"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_CRIMSON_SOIREE_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_CRIMSON_SOIREE_DESCRIPTION",
+    "Image": "images/TacticalSims/unlockables/outfit_crimson_soiree.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "c7836f4d-b26c-4685-9bf8-9449a4ad587b"
+    },
+    "RequiredLevel": 5,
+    "PriceCurrency": "Intel",
+    "PriceValue": 20000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_FIT_FOR_A_KING_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_FIT_FOR_A_KING_DESCRIPTION",
+    "Image": "images/TacticalSims/unlockables/outfit_fit_for_a_king.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "18fdc1a7-6dac-41b7-a076-376606931e72"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_CREWMAN_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_CREWMAN_DESCRIPTION",
+    "Image": "images/TacticalSims/unlockables/outfit_crewman.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "fcf2c21c-4765-426f-9269-5042601ec8f4"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "tactical"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_SLOT_DEFAULT_SLOT_MISSILE_A_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_SLOT_DEFAULT_SLOT_MISSILE_A_DESC",
+    "Image": "",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "68e40298-7ef1-5eec-8a8c-27b3e86c0366"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "7bd6d34e-31ff-49f3-888f-278846d0b718"
+    ],
+    "Type": "gadget_slot",
+    "Category": "gadget_missile"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_SLOT_NA_SLOT_MISSILE_B_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_SLOT_NA_SLOT_MISSILE_B_DESC",
+    "Image": "",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "Sunflower_Cine_Start",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "566f0d62-0a52-5f01-99d1-68e435db6aae"
+    },
+    "RequiredLevel": 8,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "7bd6d34e-31ff-49f3-888f-278846d0b718"
+    ],
+    "Type": "gadget_slot",
+    "Category": "gadget_missile"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_GADGET_SLOT_NA_SLOT_MISSILE_C_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_SLOT_NA_SLOT_MISSILE_C_DESC",
+    "Image": "",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "Sunflower_Cine_Start",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "f354ce2e-8e1b-544c-8159-a8fac3505bb0"
+    },
+    "RequiredLevel": 15,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "7bd6d34e-31ff-49f3-888f-278846d0b718"
+    ],
+    "Type": "gadget_slot",
+    "Category": "gadget_missile"
   }
 ]

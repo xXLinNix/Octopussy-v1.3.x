@@ -103,10 +103,22 @@ func isStory(c content.Challenge) bool {
 	return false
 }
 
+// baselineGrantIDs are catalog items every profile owns even though their
+// titles lack the _DEFAULT_ marker: the 1.4 G2 Glasses, and the promotional
+// items whose real sources (Twitch drops, a HITMAN mission, friend invites)
+// this server cannot provide.
+var baselineGrantIDs = map[string]bool{
+	"0801d362-036a-48c5-ad07-cf63be609c3f": true, // G2 Glasses
+	"8f75c791-cc47-4f88-8242-7917fb53943f": true, // Hoarfrost
+	"bfd2bbf5-cc13-449a-b8d6-d94764a90945": true, // The Wraith
+	"18fdc1a7-6dac-41b7-a076-376606931e72": true, // Fit for a King
+	"fcf2c21c-4765-426f-9269-5042601ec8f4": true, // Crewman's Outfit
+}
+
 // Baseline grants the items every profile owns from the start: the default
-// gadget (the Q-Watch), its default gadget slots and the service pistol. It is
-// idempotent, so it can run on every login and existing profiles pick the
-// items up too.
+// gadget (the Q-Watch), its default gadget slots, the service pistol and the
+// explicit baselineGrantIDs. It is idempotent, so it can run on every login
+// and existing profiles pick the items up too.
 func Baseline(ctx context.Context, st *persistence.Store, gameContent *content.Store, userId string) (int, error) {
 	owned, err := st.GetUnlockables(ctx, userId)
 	if err != nil {
@@ -119,7 +131,52 @@ func Baseline(ctx context.Context, st *persistence.Store, gameContent *content.S
 
 	added := 0
 	for _, u := range gameContent.Unlockables() {
-		if !strings.Contains(u.Title, "_DEFAULT_") || have[u.UnlockableState.Id] {
+		id := u.UnlockableState.Id
+		if have[id] || (!strings.Contains(u.Title, "_DEFAULT_") && !baselineGrantIDs[id]) {
+			continue
+		}
+		if _, err := st.CreateUnlockable(ctx, userId, id); err != nil {
+			return added, err
+		}
+		added++
+	}
+
+	return added, nil
+}
+
+// GrantEligibleSlots grants the non-default gadget slots (B and C) whose level
+// and checkpoint requirements the profile has met. They are not sold in the
+// Intel Shop and nothing else grants them. It is idempotent and is called at
+// login and after a rank-up.
+func GrantEligibleSlots(ctx context.Context, st *persistence.Store, gameContent *content.Store, userId string) (int, error) {
+	user, err := st.GetUser(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+	profileData, err := st.GetCustomProfileData(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+	checkpoints := profileData["CustomProfileCheckpoints"]
+
+	owned, err := st.GetUnlockables(ctx, userId)
+	if err != nil {
+		return 0, err
+	}
+	have := make(map[string]bool, len(owned))
+	for _, u := range owned {
+		have[u.UnlockableId] = true
+	}
+
+	added := 0
+	for _, u := range gameContent.Unlockables() {
+		if u.Type != "gadget_slot" || u.IntelShop || strings.Contains(u.Title, "_DEFAULT_") || have[u.UnlockableState.Id] {
+			continue
+		}
+		if user.Rank < u.RequiredLevel {
+			continue
+		}
+		if u.RequiredCheckpoint != "" && !strings.Contains(checkpoints, u.RequiredCheckpoint) {
 			continue
 		}
 		if _, err := st.CreateUnlockable(ctx, userId, u.UnlockableState.Id); err != nil {

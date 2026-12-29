@@ -7,6 +7,7 @@ import (
 
 	"github.com/thepeacockproject/Octopussy/internal/api/shared"
 	"github.com/thepeacockproject/Octopussy/internal/content"
+	"github.com/thepeacockproject/Octopussy/internal/seed"
 )
 
 type intelAndRank struct {
@@ -315,6 +316,11 @@ func (c *Handler) handleStopSession(w http.ResponseWriter, r *http.Request) {
 
 	c.Persistence.UpdateUser(ctx, user)
 
+	if _, err := seed.GrantEligibleSlots(ctx, c.Persistence, c.Content, userId); err != nil {
+		c.Log.Error("failed to grant eligible gadget slots",
+			slog.String("profile", userId), slog.String("error", err.Error()))
+	}
+
 	newProgression := stopSessionProgressionItem{
 		user.XPEarned,
 		user.Rank,
@@ -426,6 +432,11 @@ func (c *Handler) handleCompleteActiveChallenge(w http.ResponseWriter, r *http.R
 	user.Rank = c.Content.LevelForXP(user.XPEarned)
 
 	c.Persistence.UpdateUser(ctx, user)
+
+	if _, err := seed.GrantEligibleSlots(ctx, c.Persistence, c.Content, userId); err != nil {
+		c.Log.Error("failed to grant eligible gadget slots",
+			slog.String("profile", userId), slog.String("error", err.Error()))
+	}
 
 	// TODO: Server-side has information about related challenges not in JSON, eg. completionist, infiltration and global challenges.
 	c.WriteJSON(w, http.StatusOK, completeActiveChallengeResponse{

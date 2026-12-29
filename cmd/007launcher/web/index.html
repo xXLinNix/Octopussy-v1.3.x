@@ -124,13 +124,26 @@
   </section>
 
   <section id="profiles" hidden>
-    <h1>Profiles</h1>
+    <div class="row">
+      <h1>Profiles</h1>
+      <div class="actions"><button id="slot-new" class="primary">New profile</button></div>
+    </div>
     <div class="panel">
+      <h2>Save profiles</h2>
+      <p class="muted">Each profile is a separate save database. Switching profiles restarts the server; restart the game to see the new profile.</p>
+      <table>
+        <thead><tr><th>Name</th><th>Player</th><th class="num">Rank</th><th class="num">XP</th><th class="num">Intel</th><th>Last session</th><th></th></tr></thead>
+        <tbody id="slot-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Players in this profile</h2>
       <table>
         <thead><tr><th>Name</th><th class="num">Rank</th><th class="num">XP</th><th class="num">Intel</th><th>Last session</th></tr></thead>
         <tbody id="profile-rows"></tbody>
       </table>
-      <p class="muted" id="profiles-empty" hidden>No profiles yet. One is created the first time the game connects to the server.</p>
+      <p class="muted" id="profiles-empty" hidden>No player profile yet. One is created the first time the game connects to the server.</p>
     </div>
 
     <div class="panel" id="detail" hidden>
@@ -212,10 +225,6 @@
           <input type="checkbox" name="seed">
         </label>
         <label class="field">
-          <span>Database file<small>Relative paths start at the install folder.</small></span>
-          <input name="dbPath" spellcheck="false">
-        </label>
-        <label class="field">
           <span>Online content folder<small>Leave empty to use the installed one.</small></span>
           <input name="blobsDir" spellcheck="false">
         </label>
@@ -255,6 +264,18 @@
     <div class="actions">
       <button value="no" autofocus>Cancel</button>
       <button value="yes" class="danger" id="confirm-yes"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="name-dialog">
+  <form method="dialog">
+    <h2 id="name-title"></h2>
+    <p class="muted" id="name-text"></p>
+    <input id="name-input" maxlength="64" autocomplete="off" spellcheck="false">
+    <div class="actions">
+      <button value="no">Cancel</button>
+      <button value="ok" class="primary" id="name-submit"></button>
     </div>
   </form>
 </dialog>

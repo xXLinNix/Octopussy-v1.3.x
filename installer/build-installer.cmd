@@ -9,7 +9,7 @@ rem from %LOCALAPPDATA%\Octopussy; set OCTOPUSSY_BLOBS_SRC to use another folder
 rem Usage: build-installer.cmd [path\to\ISCC.exe]
 set "HERE=%~dp0"
 set "ROOT=%HERE%.."
-set "VERSION=1.4.1v2"
+set "VERSION=1.4.1v3"
 set "ISCC=%~1"
 if not defined ISCC (
   for %%I in (ISCC.exe) do if not "%%~$PATH:I"=="" set "ISCC=%%~$PATH:I"

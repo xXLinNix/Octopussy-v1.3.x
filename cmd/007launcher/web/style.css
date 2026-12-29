@@ -94,6 +94,8 @@ button.primary { background: var(--accent); color: var(--on-accent); font-weight
 button.primary:hover:enabled { background: var(--accent-hover); }
 button.danger { color: var(--bad); }
 button.big { min-width: 150px; padding: 14px 32px; font-size: 18px; }
+button.small { padding: 4px 9px; font-size: 12.5px; }
+.badge { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--control); color: var(--muted); font-size: 11px; font-weight: 600; vertical-align: middle; }
 
 .state { font-weight: 600; white-space: nowrap; color: var(--muted); }
 .state::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: currentColor; }
@@ -156,6 +158,7 @@ summary { cursor: pointer; }
 dialog { width: min(440px, 90vw); padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); }
 dialog::backdrop { background: rgb(5 15 18 / .55); }
 dialog .actions { justify-content: flex-end; margin-top: 20px; }
+dialog input:not([type="checkbox"]) { margin-top: 12px; }
 
 @media (max-width: 760px) {
   body { grid-template-columns: 132px minmax(0, 1fr); }

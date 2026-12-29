@@ -39,6 +39,8 @@ type App struct {
 	mu          sync.Mutex // guards everything below
 	settings    Settings
 	settingsErr string
+	slots       profileRegistry
+	slotsErr    string
 	starting    bool
 	verified    string            // address and pids last confirmed to be Octopussy
 	applied     map[string]string // environment the running server was started with
@@ -63,7 +65,14 @@ func newApp(dir string) *App {
 	if err != nil {
 		a.settingsErr = err.Error()
 	}
-	a.settings = s
+	reg, rerr := loadProfileRegistry(dir, s.DBPath)
+	if rerr != nil {
+		a.slotsErr = rerr.Error()
+	}
+	if slot, ok := reg.activeSlot(); ok {
+		s.DBPath = slot.File
+	}
+	a.settings, a.slots = s, reg
 	return a
 }
 
@@ -163,14 +172,20 @@ type status struct {
 	Server      serverStatus `json:"server"`
 	Game        gameStatus   `json:"game"`
 	Profile     *profile     `json:"profile"`
+	Slot        *profileSlot `json:"slot"`
 	HasBlobs    bool         `json:"hasBlobs"`
 	SettingsErr string       `json:"settingsError"`
+	SlotsErr    string       `json:"slotsError,omitempty"`
 }
 
 func (a *App) status() status {
 	_, err := os.Stat(filepath.Join(a.blobsDir(), "blobcache.json"))
 	a.mu.Lock()
-	settingsErr := a.settingsErr
+	settingsErr, slotsErr := a.settingsErr, a.slotsErr
+	var slot *profileSlot
+	if s, ok := a.slots.activeSlot(); ok {
+		slot = &s
+	}
 	a.mu.Unlock()
 	return status{
 		Version:     version,
@@ -179,8 +194,10 @@ func (a *App) status() status {
 		Server:      a.serverStatus(),
 		Game:        a.gameStatus(),
 		Profile:     a.lastProfile(),
+		Slot:        slot,
 		HasBlobs:    err == nil,
 		SettingsErr: settingsErr,
+		SlotsErr:    slotsErr,
 	}
 }
 
@@ -190,6 +207,11 @@ type settingsView struct {
 }
 
 func (a *App) saveSettings(v settingsView) error {
+	a.mu.Lock()
+	if slot, ok := a.slots.activeSlot(); ok {
+		v.DBPath = slot.File
+	}
+	a.mu.Unlock()
 	if err := v.Settings.validate(a.dir); err != nil {
 		return err
 	}
@@ -367,6 +389,9 @@ func (a *App) diagnostics() string {
 	fmt.Fprintf(&o, "server: %s on %s (pid %d, external %t)\n", st.Server.State, st.Server.Addr, st.Server.Pid, st.Server.External)
 	fmt.Fprintf(&o, "game: %s (exists %t, running %t, exe %s)\n", st.Game.Path, st.Game.Exists, st.Game.Running, st.Game.PatchState)
 	fmt.Fprintf(&o, "database: %s\nblobs: %s (%d files, %d MB, blobcache.json %t, blobdiff.json %t)\n", a.dbPath(), b.Dir, b.Files, b.Bytes>>20, b.CacheJSON, b.DiffJSON)
+	if slot, ok := a.activeSlot(); ok {
+		fmt.Fprintf(&o, "profile: %s (%s)\n", slot.Name, slot.File)
+	}
 	fmt.Fprintf(&o, "settings: seed=%t dev=%t stableKey=%t tray=%t autostart=%t hosts=%t\n", s.Seed, s.Dev, s.StableKey, s.Tray, autostartEnabled(), hostsPresent(hostsFile))
 	if log := newestLog(filepath.Join(a.dir, "logs")); log != "" {
 		t, _ := tailLog(log, map[string]bool{"WARN": true, "ERROR": true}, 20)
@@ -390,6 +415,7 @@ func reply(w http.ResponseWriter, v any, err error) {
 }
 
 type request struct {
+	ID      string `json:"id"`
 	Path    string `json:"path"`
 	Name    string `json:"name"`
 	What    string `json:"what"`
@@ -486,6 +512,12 @@ func (a *App) routes() http.Handler {
 		reply(w, nil, a.saveSettings(v))
 	})
 
+	get("/api/slots", func(*http.Request) (any, error) { return a.listProfileSlots(), nil })
+	post("/api/slots/create", func(_ *http.Request, q request) (any, error) { return a.createProfileSlot(q.Name) })
+	post("/api/slots/duplicate", func(_ *http.Request, q request) (any, error) { return a.duplicateProfileSlot(q.ID, q.Name) })
+	post("/api/slots/rename", func(_ *http.Request, q request) (any, error) { return a.renameProfileSlot(q.ID, q.Name) })
+	post("/api/slots/delete", func(_ *http.Request, q request) (any, error) { return a.deleteProfileSlot(q.ID) })
+	post("/api/slots/switch", func(_ *http.Request, q request) (any, error) { return a.switchProfileSlot(q.ID) })
 	get("/api/profiles", func(*http.Request) (any, error) { return listProfiles(a.dbPath()) })
 	get("/api/profiles/{id}", func(r *http.Request) (any, error) { return getProfile(a.dbPath(), r.PathValue("id")) })
 	post("/api/profiles/{id}/reset", func(r *http.Request, q request) (any, error) {

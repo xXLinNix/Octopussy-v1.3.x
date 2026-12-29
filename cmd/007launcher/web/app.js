@@ -45,6 +45,25 @@ function ask(title, text, action) {
   return new Promise((done) => d.addEventListener("close", () => done(d.returnValue === "yes"), { once: true }));
 }
 
+function askName(title, text, initial, action) {
+  $("name-title").textContent = title;
+  $("name-text").textContent = text;
+  $("name-input").value = initial || "";
+  $("name-submit").textContent = action;
+  const d = $("name-dialog");
+  d.returnValue = "no";
+  d.showModal();
+  $("name-input").focus();
+  $("name-input").select();
+  return new Promise((done) => d.addEventListener("close", () => done(d.returnValue === "ok" ? $("name-input").value : null), { once: true }));
+}
+$("name-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    $("name-dialog").close("ok");
+  }
+});
+
 // run performs one action at a time and shows its result.
 async function run(name, fn, done) {
   if (busy) return;
@@ -89,6 +108,7 @@ function notices() {
   const out = [];
   const add = (text, label, action) => out.push([text, label, action]);
   if (status.settingsError) add(status.settingsError, "Open settings", () => (location.hash = "settings"));
+  if (status.slotsError) add(status.slotsError, "Open profiles", () => (location.hash = "profiles"));
   if (!game.exists) add("The game was not found on this PC.", "Set location", () => (location.hash = "game"));
   else if (game.patchState === "unknown") add("This version of the game is not supported, so it cannot be connected to Octopussy.");
   if (server.state === "blocked") add(`Another program is using ${server.addr}. Close it to start the server.`);
@@ -147,12 +167,11 @@ function render() {
         : "The server starts automatically when you play.";
   renderNotices();
 
+  const slot = status.slot;
   $("agent-name").textContent = profile ? profile.gamertag : "Profile";
   $("agent-meta").textContent = !profile
     ? "Your progress appears here after the first time you play."
-    : profile.lastPlayed
-      ? `Last session ${when(profile.lastPlayed)}`
-      : "No sessions yet";
+    : `${slot ? `${slot.name} · ` : ""}${profile.lastPlayed ? `Last session ${when(profile.lastPlayed)}` : "No sessions yet"}`;
   const stats = profile
     ? { Rank: profile.rank, XP: profile.xp, Intel: profile.intel, "Missions done": profile.missions, Challenges: profile.challenges, Unlockables: profile.unlockables }
     : {};
@@ -255,7 +274,40 @@ for (const what of ["add", "remove"])
     }, what === "add" ? "Hosts entries added" : "Hosts entries removed");
 
 async function loadProfiles() {
-  const [profiles, backups] = await Promise.all([api("GET", "/api/profiles"), api("GET", "/api/backups")]);
+  const [slots, profiles, backups] = await Promise.all([
+    api("GET", "/api/slots"),
+    api("GET", "/api/profiles"),
+    api("GET", "/api/backups"),
+  ]);
+  $("slot-rows").replaceChildren(
+    ...slots.profiles.map((s) => {
+      const actions = el("div", { className: "actions" });
+      if (!s.active)
+        actions.append(el("button", { className: "small", textContent: "Switch", onclick: () => switchSlot(s) }));
+      actions.append(
+        el("button", { className: "small", textContent: "Duplicate", onclick: () => duplicateSlot(s) }),
+        el("button", { className: "small", textContent: "Rename", onclick: () => renameSlot(s) }),
+        el("button", {
+          className: "small danger",
+          textContent: "Delete",
+          disabled: s.active || slots.profiles.length <= 1,
+          title: s.active ? "Switch to another profile first" : "",
+          onclick: () => deleteSlot(s),
+        }),
+      );
+      const tr = el(
+        "tr",
+        {},
+        el("td", {}, el("strong", { textContent: s.name }), s.active ? el("span", { className: "badge", textContent: "Active" }) : ""),
+        el("td", { textContent: s.error ? `Error: ${s.error}` : s.gamertag || (s.exists ? "No player yet" : "Not created yet") }),
+        ...[s.rank, s.xp, s.intel].map((v) => el("td", { className: "num", textContent: s.gamertag ? num(v) : "—" })),
+        el("td", { textContent: s.lastPlayed ? when(s.lastPlayed) : s.gamertag ? "Never" : "—" }),
+        el("td", {}, actions),
+      );
+      tr.ariaSelected = String(s.active);
+      return tr;
+    }),
+  );
   if (!profiles.some((p) => p.id === selected)) selected = profiles[0]?.id ?? null;
   $("profiles-empty").hidden = profiles.length > 0;
   $("profile-rows").replaceChildren(
@@ -304,6 +356,60 @@ async function loadProfiles() {
     fill("unlockables", "Unlockables", d.unlockableRows);
   }
   render();
+}
+
+async function switchSlot(slot) {
+  if (status?.game.running) {
+    const ok = await ask(
+      `Switch to "${slot.name}"?`,
+      "The server will restart. Restart the game so it signs in to the new profile.",
+      "Switch profile",
+    );
+    if (!ok) return;
+  }
+  run("slots", async () => {
+    const r = await api("POST", "/api/slots/switch", { id: slot.id });
+    selected = null;
+    await loadProfiles();
+    return r;
+  }, (r) => (r.restarted ? "Profile switched and server restarted. Restart the game to use it." : "Profile switched."));
+}
+
+$("slot-new").onclick = async () => {
+  const name = await askName("New profile", "A fresh save file. It gets its own progress the first time the game signs in.", "New profile", "Create");
+  if (name === null) return;
+  run("slots", async () => {
+    await api("POST", "/api/slots/create", { name });
+    await loadProfiles();
+  }, "Profile created");
+};
+
+async function duplicateSlot(slot) {
+  const name = await askName("Duplicate profile", `Copy "${slot.name}" to a new save file.`, `${slot.name} copy`, "Duplicate");
+  if (name === null) return;
+  run("slots", async () => {
+    await api("POST", "/api/slots/duplicate", { id: slot.id, name });
+    await loadProfiles();
+  }, "Profile duplicated");
+}
+
+async function renameSlot(slot) {
+  const name = await askName("Rename profile", "", slot.name, "Rename");
+  if (name === null) return;
+  run("slots", async () => {
+    await api("POST", "/api/slots/rename", { id: slot.id, name });
+    await loadProfiles();
+  }, "Profile renamed");
+}
+
+async function deleteSlot(slot) {
+  const ok = await ask("Delete profile?", `"${slot.name}" and its progress are removed. A backup is saved first.`, "Delete");
+  if (!ok) return;
+  run("slots", async () => {
+    const r = await api("POST", "/api/slots/delete", { id: slot.id });
+    await loadProfiles();
+    return r;
+  }, (r) => (r.backup ? `Profile deleted. Backup: ${r.backup}` : "Profile deleted"));
 }
 
 async function restoreBackup(b) {

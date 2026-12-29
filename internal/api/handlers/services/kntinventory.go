@@ -68,14 +68,52 @@ func (c *Handler) handleGetInventory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	unlockableItems := lo.Map(unlockables, func(item persistence.UserUnlockable, index int) unlockableItem {
-		return unlockableItem{
+	// An owned item may unlock linked ids the client needs in the inventory:
+	// gadget slots unlock their gadget definition, and the Coca-Cola wrapper
+	// outfits unlock the real outfit. Count how many owned items unlock each
+	// id so several slots for one gadget become one entry with Amount = slots.
+	unlockedCounts := make(map[string]int)
+	ownedIds := make(map[string]bool, len(unlockables))
+	for _, item := range unlockables {
+		ownedIds[item.UnlockableId] = true
+	}
+	for _, item := range unlockables {
+		staticUnlockable, ok := c.Content.Unlockable(item.UnlockableId)
+		if !ok {
+			continue
+		}
+		for _, unlockedId := range staticUnlockable.Unlocks {
+			unlockedCounts[unlockedId]++
+		}
+	}
+
+	unlockableItems := make([]unlockableItem, 0, len(unlockables)+len(unlockedCounts))
+	emitted := make(map[string]bool, len(unlockedCounts))
+	for _, item := range unlockables {
+		unlockableItems = append(unlockableItems, unlockableItem{
 			Id:     item.UnlockableId,
 			Amount: 1,
 			Type:   "",
 			IsNew:  false,
+		})
+
+		staticUnlockable, ok := c.Content.Unlockable(item.UnlockableId)
+		if !ok {
+			continue
 		}
-	})
+		for _, unlockedId := range staticUnlockable.Unlocks {
+			if emitted[unlockedId] || ownedIds[unlockedId] {
+				continue
+			}
+			emitted[unlockedId] = true
+			unlockableItems = append(unlockableItems, unlockableItem{
+				Id:     unlockedId,
+				Amount: unlockedCounts[unlockedId],
+				Type:   "",
+				IsNew:  false,
+			})
+		}
+	}
 
 	user, err := c.Persistence.GetUser(ctx, userId)
 	if err != nil {
