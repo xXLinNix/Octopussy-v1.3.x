@@ -3,7 +3,7 @@
 ; finished-campaign seeding, game exe patching and hosts-file entries.
 
 #define MyAppName "Octopussy Server"
-#define MyAppVersion "1.4.1"
+#define MyAppVersion "1.4.1v2"
 #define MyAppPublisher "Octopussy"
 #define MyServer "Octopussy.exe"
 #define MyLauncher "007Launcher.exe"
