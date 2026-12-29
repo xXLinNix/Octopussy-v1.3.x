@@ -18,8 +18,8 @@
   },
   "Ui": {
     "Title": "Dahlia_Cicada_Name",
-    "Image": "images/tacticalsims/escalations/dahlia/s_dahlia_ringleg.jpg",
-    "HighResImage": "images/tacticalsims/escalations/dahlia/dahlia_ringleg.jpg",
+    "Image": "images/tacticalsims/escalations/dahlia/s_dahlia_ringleg_group.jpg",
+    "HighResImage": "images/tacticalsims/escalations/dahlia/dahlia_ringleg_group.jpg",
     "Description": "Dahlia_Cicada_Desc",
     "Location": "Dahlia_Cicada_Location",
     "Goal": "Dahlia_Cicada_Goal",
